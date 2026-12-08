@@ -9,6 +9,26 @@ This document describes all new features and changes in the release. The format 
 
 <!-- towncrier release notes start -->
 
+## [v5.6.1 (2026-12-08)](https://github.com/nautobot/nautobot-app-device-onboarding/releases/tag/v5.6.1)
+
+### Added
+
+- Added Virtual Chassis support for HP ProCurve devices in the Sync Devices From Network job, via `show vsf detail` (VSF stacks), including module-based model and serial detection for each stack member.
+
+### Changed
+
+- [#644](https://github.com/nautobot/nautobot-app-device-onboarding/issues/644) - Changed the platform to be able to match on `platform.network_driver` in the order of operations.
+
+### Fixed
+
+- [#620](https://github.com/nautobot/nautobot-app-device-onboarding/issues/620) - Fixed Aruba AOS-CX interface speed not being synchronized by the `Sync Network Data From Network` job.
+- [#653](https://github.com/nautobot/nautobot-app-device-onboarding/issues/653) - Fixed Sync Network Data creating every VLAN in a trunk's allowed range instead of only the VLANs that exist on the device.
+- Aligned the HP ProCurve command mapper with the ntc-templates 9.2.0 parser schema (`vlan_name`, `subnet_mask`, `vlan_untagged`, `vlan_tagged`, and `pid` column names) and raised the `ntc-templates` minimum to `>=9.2.0`.
+
+### Housekeeping
+
+- [#647](https://github.com/nautobot/nautobot-app-device-onboarding/issues/647) - Updating CODEOWNERS
+
 ## [v5.6.0 (2026-09-25)](https://github.com/nautobot/nautobot-app-device-onboarding/releases/tag/v5.6.0)
 
 ### Added

@@ -5,6 +5,7 @@ from itertools import chain
 
 from django_jinja import library
 from nautobot.apps.choices import InterfaceModeChoices
+from netutils.bandwidth import name_to_bits
 from netutils.ip import is_ip
 from netutils.vlan import vlanconfig_to_list
 
@@ -169,10 +170,14 @@ def get_vlan_data(item, vlan_mapping, tag_type):  # pylint: disable=too-many-ret
                 trunk_vlans = current_item["trunking_vlans"]
             if any(isinstance(v, str) and v.lower() == "none" for v in trunk_vlans):
                 return []
-            return [
-                {"id": str(vid), "name": vlan_mapping.get(str(vid), f"VLAN{str(vid).zfill(4)}")}
-                for vid in list(chain.from_iterable([vlanconfig_to_list(vlan_stanza) for vlan_stanza in trunk_vlans]))
-            ]
+            allowed_vids = chain.from_iterable(vlanconfig_to_list(vlan_stanza) for vlan_stanza in trunk_vlans)
+            # A trunk's allowed range (e.g. "1-1000") can include VLANs that don't exist on the device.
+            # When the device's VLAN database is known, only keep VLANs that actually exist on it.
+            if isinstance(vlan_mapping, dict) and vlan_mapping:
+                return [
+                    {"id": str(vid), "name": vlan_mapping[str(vid)]} for vid in allowed_vids if str(vid) in vlan_mapping
+                ]
+            return [{"id": str(vid), "name": f"VLAN{str(vid).zfill(4)}"} for vid in allowed_vids]
     return []
 
 
@@ -210,6 +215,22 @@ def parse_junos_ip_address(item):
                     )
             return result
     return []
+
+
+@library.filter
+def parse_speed_to_kbps(speed_value):
+    """Convert a device-reported speed string (e.g. '10000 Mb/s') into Kbps as required by Nautobot.
+
+    Returns None when the value is empty/unparseable (e.g. VLAN SVIs on Aruba AOS-CX report an
+    empty speed string) so the attribute is simply left unset instead of raising or storing 0.
+    """
+    if not speed_value or not speed_value.strip():
+        return None
+    try:
+        return name_to_bits(speed_value.strip()) // 1000
+    except ValueError:
+        logger.warning("Unable to parse interface speed value %r into Kbps.", speed_value)
+        return None
 
 
 @library.filter
