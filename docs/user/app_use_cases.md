@@ -30,7 +30,14 @@ If `Platform`, `Device Type` and/or `Role` are not provided, the plugin will try
 
 The `nautobot-device-onboarding` apps `Sync Devices` job recognizes platform types with a Netmiko SSH Autodetect mechanism. The user may need to specify additional information for platforms where Netmiko's `ssh_autodetect` feature does not work.
 
-[Here is the list](https://github.com/ktbyers/netmiko/blob/7ef6eff0175104e796ae9d97d31dc70a6ffca079/netmiko/ssh_autodetect.py#L55) of platforms supported by `ssh_autodetect`.
+[Here is the list](https://github.com/ktbyers/netmiko/blob/v4.8.0/netmiko/ssh_autodetect.py#L55) of platforms supported by `ssh_autodetect`.
+
+!!! warning
+    The following platforms are supported by this app but are not recognized by Netmiko's `ssh_autodetect`. A Platform must be selected in the job inputs when onboarding them, otherwise the device will fail with `<IP address> has no platform set.`:
+
+    - `aruba_os` (Aruba OS)
+    - `brocade_fastiron` (Brocade/Ruckus FastIron)
+    - `mikrotik_routeros` (MikroTik RouterOS)
 
 For the platforms where SSH auto-detection does not work, the user will need to:
 
