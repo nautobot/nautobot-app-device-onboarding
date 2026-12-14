@@ -47,13 +47,15 @@ sync_devices:
     commands:
       - command: "ip address print detail"
         parser: "ttp"
-        jpath: "[0].addresses[?starts_with(address, '{{ obj }}/')].interface"
+        # Disabled (X) and invalid (I) entries can repeat the management address on another interface.
+        jpath: "[0].addresses[?starts_with(address, '{{ obj }}/') && !contains(flags, 'X') && !contains(flags, 'I')].interface"
+        post_processor: "{{ obj | first }}"
         iterable_type: "str"
   mask_length:
     commands:
       - command: "ip address print detail"
         parser: "ttp"
-        jpath: "[0].addresses[?starts_with(address, '{{ obj }}/')].address"
+        jpath: "[0].addresses[?starts_with(address, '{{ obj }}/') && !contains(flags, 'X') && !contains(flags, 'I')].address"
         post_processor: "{% if obj %}{{ obj[0].split('/') | last }}{% endif %}"
         iterable_type: "int"
 sync_network_data:
@@ -105,11 +107,12 @@ sync_network_data:
             {%- endfor -%}
             {{- ports | tojson -}}
           iterable_type: "dict"
-    v6_vrfs:
+    vrf_map:
       commands:
         - command: "ip route vrf print"
           parser: "ttp"
-          # RouterOS 6.x only; 7.x reports the VRF on each interface instead.
+          # RouterOS 6.x only; 7.x reports the VRF on each interface and answers "bad command name", parsed as empty.
+          # Only run when syncing VRFs.
           jpath: "[0].vrfs[*].{name: routing_mark, interfaces: interfaces}"
           iterable_type: "list"
   serial:
@@ -227,7 +230,7 @@ sync_network_data:
         jpath: "[0].interfaces[?name=='{{ current_key }}'].vrf"
         post_processor: |
           {%- set ns = namespace(vrf=obj[0] if obj else '') -%}
-          {%- for vrf in v6_vrfs if current_key in (vrf['interfaces'] or '').split(',') -%}{%- set ns.vrf = vrf['name'] -%}{%- endfor -%}
+          {%- for vrf in vrf_map if current_key in (vrf['interfaces'] or '').split(',') -%}{%- set ns.vrf = vrf['name'] -%}{%- endfor -%}
           {%- if ns.vrf and ns.vrf != 'main' -%}{{- {'name': ns.vrf} | tojson -}}{%- else -%}{{- {} | tojson -}}{%- endif -%}
         iterable_type: "dict"
   interfaces__tagged_vlans:
@@ -269,7 +272,8 @@ sync_network_data:
         jpath: "[0].neighbors[*].{local_interface: interface, remote_interface: interface_name, remote_device: identity, platform: platform}"
         # Local interface is "<port>,<bridge or bond>" for member ports and MikroTik neighbors report their member
         # ports as "<bridge or bond>/<port>" (other vendors use "/" in port names, e.g. "GigabitEthernet1/0/1").
-        # Neighbors seen on VLAN/bridge interfaces and the device itself are skipped.
+        # Neighbors seen on local VLAN/bridge interfaces and the device itself are skipped. The remote interface type is
+        # unknown here, neighbors announced from a remote virtual interface are skipped when the cables are loaded.
         post_processor: |
           {%- set result = [] -%}
           {%- for neighbor in obj -%}

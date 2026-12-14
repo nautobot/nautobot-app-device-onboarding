@@ -72,6 +72,8 @@ def _get_commands_to_run(yaml_parsed_info, sync_vlans, sync_vrfs, sync_cables, s
             for pre_processor, v in value.items():
                 if not sync_vlans and pre_processor == "vlan_map":
                     continue
+                if not sync_vrfs and pre_processor == "vrf_map":
+                    continue
                 current_root_key = v.get("commands")
                 if isinstance(current_root_key, list):
                     # Means their is any "nested" structures. e.g multiple commands

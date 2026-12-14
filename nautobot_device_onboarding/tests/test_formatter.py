@@ -885,8 +885,9 @@ class TestFormatterMikrotikRouterosCables(unittest.TestCase):
         )
 
     def test_cables_use_mikrotik_member_port_and_skip_virtual_and_self(self):
-        # RouterOS 7 reports "bond1/ether2" for the neighbor's member port, VLAN interface neighbors are skipped
-        # and the router's own announcements (identity "lab chr6") are ignored.
+        # RouterOS 7 reports "bond1/ether2" for the neighbor's member port, neighbors seen on local VLAN interfaces
+        # are skipped and the router's own announcements (identity "lab chr6") are ignored. The remote "vlan10-irb"
+        # is kept, the network adapter drops it once the remote interface type is known.
         self.assertEqual(
             self._cables("command_getter_result_3.json"),
             [
@@ -896,3 +897,44 @@ class TestFormatterMikrotikRouterosCables(unittest.TestCase):
                 {"local_interface": "ether5", "remote_device": "lab chr7", "remote_interface": "ether5"},
             ],
         )
+
+
+class TestFormatterMikrotikRouteros(unittest.TestCase):
+    """MikroTik management address lookup and VRF data."""
+
+    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository.objects.get")
+    def setUp(self, mock_repo_get):
+        mock_repo_get.side_effect = GitRepository.DoesNotExist
+        self.command_mapper = add_platform_parsing_info()["mikrotik_routeros"]
+        with open(f"{MOCK_DIR}/mikrotik_routeros/command_getter_result_1.json", "r", encoding="utf-8") as command_info:
+            self.command_outputs = json.loads(command_info.read())
+
+    def _host(self, **sync_options):
+        return Host(
+            name="198.51.100.1",
+            hostname="198.51.100.1",
+            platform="mikrotik_routeros",
+            connection_options={
+                "netmiko": ConnectionOptions(hostname="198.51.100.1", platform="mikrotik_routeros"),
+            },
+            defaults=Defaults(data=sync_options),
+        )
+
+    def test_mgmt_interface_ignores_disabled_and_invalid_addresses(self):
+        # The management address 198.51.100.1/24 is active on vlan100.
+        self.command_outputs["ip address print detail"][0]["addresses"] += [
+            {"address": "198.51.100.1/25", "interface": "ether7", "flags": "X"},
+            {"address": "198.51.100.1/26", "interface": "ether8", "flags": "I"},
+        ]
+        result = perform_data_extraction(
+            self._host(), self.command_mapper["sync_devices"], self.command_outputs, job_debug=False
+        )
+        self.assertEqual("vlan100", result["mgmt_interface"])
+        self.assertEqual(24, result["mask_length"])
+
+    def test_vrf_map_is_not_needed_without_sync_vrfs(self):
+        del self.command_outputs["ip route vrf print"]
+        result = perform_data_extraction(
+            self._host(sync_vrfs=False), self.command_mapper["sync_network_data"], self.command_outputs, job_debug=False
+        )
+        self.assertNotIn("vrf", result["interfaces"]["vlan100"])

@@ -1,0 +1,1 @@
+Sync Network Data From Network job skips and warns when detecting cables from un-connectable interface types (virtual, bridge, LAG or wireless interfaces).
