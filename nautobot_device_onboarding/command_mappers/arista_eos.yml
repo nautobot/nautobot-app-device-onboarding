@@ -124,22 +124,23 @@ sync_network_data:
         iterable_type: "dict"
   cables:
     commands:
-      - command: "sh lldp nei detail | json"
+      - command: "show lldp neighbors detail | json"
         parser: "none"
         jpath: "@"
         post_processor: |
           {% set results = [] %}
           {% for key, value in obj.get('lldpNeighbors', {}).items() %}
-            {% if value.get('lldpNeighborInfo', []) | length > 0 %}
-              {% if value['lldpNeighborInfo'][0]['neighborInterfaceInfo']['interfaceIdType'] == 'interfaceName'
-                and ' ' not in value['lldpNeighborInfo'][0]['systemName'] %}
+            {% for neighbor in value.get('lldpNeighborInfo', [])[:1] %}
+              {% set intf_info = neighbor.get('neighborInterfaceInfo', {}) %}
+              {% set system_name = neighbor.get('systemName', '') %}
+              {% if intf_info.get('interfaceIdType') == 'interfaceName' and system_name %}
                 {% set _ = results.append({
                   'local_interface': key,
-                  'remote_interface': value['lldpNeighborInfo'][0]['neighborInterfaceInfo']['interfaceId'] | replace('"', ''),
-                  'remote_device': value['lldpNeighborInfo'][0]['systemName'] | remove_fqdn,
+                  'remote_interface': intf_info.get('interfaceId', '') | replace('"', ''),
+                  'remote_device': system_name | remove_fqdn,
                 }) %}
               {% endif %}
-            {% endif %}
+            {% endfor %}
           {% endfor %}
           {{ results | tojson }}
   software_version:

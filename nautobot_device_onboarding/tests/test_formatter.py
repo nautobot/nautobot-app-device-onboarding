@@ -708,6 +708,66 @@ class TestFormatterSyncNetworkDataWithVlans(unittest.TestCase):
                             self.assertEqual(expected_parsed_result, actual_result)
 
 
+class TestFormatterSyncNetworkDataWithCables(unittest.TestCase):
+    """Tests to ensure formatter is working for sync network data with cables."""
+
+    maxDiff = None
+
+    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository")
+    def setUp(self, mock_repo):
+        # Load the application command_mapper files
+        mock_repo.return_value = 0
+        self.platform_parsing_info = add_platform_parsing_info()
+        self.host = Host(
+            name="198.51.100.1",
+            hostname="198.51.100.1",
+            port=22,
+            username="username",
+            password="password",  # nosec
+            platform="",  # Purposedly setting as None since we will loop through a single host instance for other tests.
+            connection_options={
+                "netmiko": ConnectionOptions(
+                    hostname="198.51.100.1",
+                    port=22,
+                    username="username",
+                    password="password",  # nosec
+                    platform="platform",
+                )
+            },
+            defaults=Defaults(data={"sync_vlans": False, "sync_vrfs": False, "sync_cables": True}),
+        )
+
+    def test_perform_data_extraction_sync_network_data_with_cables(self):
+        supported_platforms = list(self.platform_parsing_info.keys())
+        for sync_only in SYNC_DEVICES_ONLY:
+            supported_platforms.remove(sync_only)
+        for platform in supported_platforms:
+            self.host.platform = platform
+            current_test_dir = f"{MOCK_DIR}/{platform}/"
+            for command_getter_file in find_files_by_prefix(current_test_dir, "command_getter"):
+                expected_file = f"{MOCK_DIR}/{platform}/sync_network_data_with_cables/expected_result_{command_getter_file.split('_')[-1]}"
+                if not os.path.exists(expected_file):
+                    continue
+                cables_commands = self.platform_parsing_info[platform]["sync_network_data"]["cables"]["commands"]
+                with self.subTest(platform=platform, command_getter_file=command_getter_file):
+                    with open(expected_file, "r", encoding="utf-8") as expected_parsed:
+                        expected_parsed_result = json.loads(expected_parsed.read())
+                    with open(f"{MOCK_DIR}/{platform}/{command_getter_file}", "r", encoding="utf-8") as command_info:
+                        command_outputs = json.loads(command_info.read())
+                    missing_commands = [
+                        cmd["command"] for cmd in cables_commands if cmd["command"] not in command_outputs
+                    ]
+                    if missing_commands:
+                        self.skipTest(f"{command_getter_file} has no output for cables command(s) {missing_commands}.")
+                    actual_result = perform_data_extraction(
+                        self.host,
+                        self.platform_parsing_info[platform]["sync_network_data"],
+                        command_outputs,
+                        job_debug=False,
+                    )
+                    self.assertEqual(expected_parsed_result, actual_result)
+
+
 @unittest.skip(reason="Todo test sync network data with all options.")
 class TestFormatterSyncNetworkDataAll(unittest.TestCase):
     """Tests to ensure formatter is working for sync devices 'ssot job'."""
