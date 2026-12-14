@@ -713,10 +713,10 @@ class TestFormatterSyncNetworkDataWithCables(unittest.TestCase):
 
     maxDiff = None
 
-    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository")
-    def setUp(self, mock_repo):
+    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository.objects.get")
+    def setUp(self, mock_repo_get):
         # Load the application command_mapper files
-        mock_repo.return_value = 0
+        mock_repo_get.side_effect = GitRepository.DoesNotExist
         self.platform_parsing_info = add_platform_parsing_info()
         self.host = Host(
             name="198.51.100.1",
