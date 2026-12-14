@@ -59565,7 +59565,1150 @@
             }
         ]
     },
-    "show vlans | display json": [],
+    "show vlans | display json": {
+        "l2ng-l2ald-vlan-instance-information": [
+            {
+                "attributes": {
+                    "xmlns": "http://xml.juniper.net/junos/21.4R0/junos-l2al",
+                    "junos:style": "brief"
+                },
+                "l2ng-l2ald-vlan-instance-group": [
+                    {
+                        "l2ng-l2rtb-brief-summary": [
+                            {
+                                "data": [
+                                    null
+                                ]
+                            }
+                        ],
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "default"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "1"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "xe-0/2/0.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/2/1.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "xe-0/2/1.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/2/2.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "xe-0/2/2.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/2/3.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "xe-0/2/3.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "DESKTOPS"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "10"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/0.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/1.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/2.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/3.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/4.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/5.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/6.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/7.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/8.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/9.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/10.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/11.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/12.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/13.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/14.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/15.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/16.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/17.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/18.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/19.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/20.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/21.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/22.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/23.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/24.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/25.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/26.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/27.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/29.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/30.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/31.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/32.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/33.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/35.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/36.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/37.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/38.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/39.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/0.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/2.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/3.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/4.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/5.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/6.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/7.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/8.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/9.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/10.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/11.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/12.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/13.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/14.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/15.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/16.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/17.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/18.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/19.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/20.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/21.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/22.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/23.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/24.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/25.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/26.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/27.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/28.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/29.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/30.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/31.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/32.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/33.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/38.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/39.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/41.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/42.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "GUEST_WIFI"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "30"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/41.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/42.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/35.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/36.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/37.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "IT_MANAGEMENT"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "16"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/41.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/42.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/44.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/1.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/35.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/36.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/37.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/44.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "PRINTERS"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "11"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/28.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "STAFF_WIFI"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "20"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/41.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/42.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/34.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/35.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/36.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/37.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "UNTRUST"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "40"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/40.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/46.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/47.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/2/0.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/40.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/46.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/47.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/2/0.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "VOIP"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "50"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/45.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/43.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-1/0/45.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
     "show lldp neighbors | display json": {
         "lldp-neighbors-information": [
             {

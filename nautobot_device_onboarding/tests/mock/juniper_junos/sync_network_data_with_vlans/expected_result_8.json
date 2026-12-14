@@ -66,7 +66,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -75,7 +75,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "3",
+                "name": "vlan-trust"
+            }
         },
         "ge-0/0/2": {
             "802.1Q_mode": "",
@@ -90,7 +93,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -99,7 +102,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "3",
+                "name": "vlan-trust"
+            }
         },
         "ge-0/0/3": {
             "802.1Q_mode": "",

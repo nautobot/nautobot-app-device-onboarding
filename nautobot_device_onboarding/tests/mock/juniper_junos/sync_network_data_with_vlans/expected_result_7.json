@@ -13,7 +13,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/0.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -22,7 +22,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/1": {
             "802.1Q_mode": "",
@@ -37,7 +40,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -46,7 +49,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/10": {
             "802.1Q_mode": "",
@@ -61,7 +67,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/10.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -70,7 +76,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/11": {
             "802.1Q_mode": "",
@@ -85,7 +94,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/11.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -94,7 +103,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/12": {
             "802.1Q_mode": "",
@@ -109,7 +121,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/12.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -118,7 +130,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/13": {
             "802.1Q_mode": "",
@@ -133,7 +148,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/13.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -142,7 +157,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/14": {
             "802.1Q_mode": "",
@@ -157,7 +175,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/14.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -166,7 +184,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/15": {
             "802.1Q_mode": "",
@@ -181,7 +202,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/15.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -190,7 +211,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/16": {
             "802.1Q_mode": "",
@@ -205,7 +229,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/16.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -214,7 +238,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/17": {
             "802.1Q_mode": "",
@@ -229,7 +256,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/17.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -238,7 +265,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/18": {
             "802.1Q_mode": "",
@@ -253,7 +283,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/18.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -262,7 +292,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/19": {
             "802.1Q_mode": "",
@@ -277,7 +310,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/19.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -286,7 +319,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/2": {
             "802.1Q_mode": "",
@@ -301,7 +337,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -310,7 +346,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/20": {
             "802.1Q_mode": "",
@@ -325,7 +364,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/20.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -334,7 +373,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/21": {
             "802.1Q_mode": "",
@@ -349,7 +391,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/21.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -358,7 +400,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/22": {
             "802.1Q_mode": "",
@@ -373,7 +418,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/22.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -382,7 +427,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/23": {
             "802.1Q_mode": "",
@@ -397,7 +445,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/23.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -406,7 +454,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/24": {
             "802.1Q_mode": "",
@@ -421,7 +472,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/24.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -430,7 +481,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/25": {
             "802.1Q_mode": "",
@@ -445,7 +499,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/25.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -454,7 +508,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/26": {
             "802.1Q_mode": "",
@@ -469,7 +526,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/26.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -478,7 +535,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/27": {
             "802.1Q_mode": "",
@@ -493,7 +553,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/27.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -502,7 +562,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/28": {
             "802.1Q_mode": "",
@@ -517,7 +580,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/28.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -526,7 +589,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "11",
+                "name": "PRINTERS"
+            }
         },
         "ge-0/0/29": {
             "802.1Q_mode": "",
@@ -541,7 +607,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/29.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -550,7 +616,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/3": {
             "802.1Q_mode": "",
@@ -565,7 +634,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/3.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -574,7 +643,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/30": {
             "802.1Q_mode": "",
@@ -589,7 +661,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/30.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -598,7 +670,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/31": {
             "802.1Q_mode": "",
@@ -613,7 +688,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/31.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -622,7 +697,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/32": {
             "802.1Q_mode": "",
@@ -637,7 +715,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/32.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -646,7 +724,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/33": {
             "802.1Q_mode": "",
@@ -661,7 +742,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/33.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -670,7 +751,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/34": {
             "802.1Q_mode": "",
@@ -685,16 +769,28 @@
             "untagged_vlan": {}
         },
         "ge-0/0/34.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-0/0/35": {
             "802.1Q_mode": "",
@@ -709,7 +805,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/35.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -718,7 +814,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/36": {
             "802.1Q_mode": "",
@@ -733,7 +832,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/36.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -742,7 +841,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/37": {
             "802.1Q_mode": "",
@@ -757,7 +859,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/37.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -766,7 +868,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/38": {
             "802.1Q_mode": "",
@@ -781,7 +886,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/38.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -790,7 +895,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/39": {
             "802.1Q_mode": "",
@@ -805,7 +913,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/39.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -814,7 +922,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/4": {
             "802.1Q_mode": "",
@@ -829,7 +940,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/4.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -838,7 +949,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/40": {
             "802.1Q_mode": "",
@@ -853,7 +967,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/40.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -862,7 +976,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-0/0/41": {
             "802.1Q_mode": "",
@@ -877,16 +994,28 @@
             "untagged_vlan": {}
         },
         "ge-0/0/41.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-0/0/42": {
             "802.1Q_mode": "",
@@ -901,16 +1030,28 @@
             "untagged_vlan": {}
         },
         "ge-0/0/42.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-0/0/43": {
             "802.1Q_mode": "",
@@ -925,14 +1066,39 @@
             "untagged_vlan": {}
         },
         "ge-0/0/43.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "10",
+                    "name": "DESKTOPS"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "16",
+                    "name": "IT_MANAGEMENT"
+                },
+                {
+                    "id": "50",
+                    "name": "VOIP"
+                },
+                {
+                    "id": "11",
+                    "name": "PRINTERS"
+                }
+            ],
             "type": "other",
             "untagged_vlan": {}
         },
@@ -949,7 +1115,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/44.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -958,7 +1124,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-0/0/45": {
             "802.1Q_mode": "",
@@ -973,14 +1142,39 @@
             "untagged_vlan": {}
         },
         "ge-0/0/45.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "10",
+                    "name": "DESKTOPS"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "16",
+                    "name": "IT_MANAGEMENT"
+                },
+                {
+                    "id": "50",
+                    "name": "VOIP"
+                },
+                {
+                    "id": "11",
+                    "name": "PRINTERS"
+                }
+            ],
             "type": "other",
             "untagged_vlan": {}
         },
@@ -997,7 +1191,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/46.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1006,7 +1200,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-0/0/47": {
             "802.1Q_mode": "",
@@ -1021,7 +1218,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/47.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1030,7 +1227,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-0/0/5": {
             "802.1Q_mode": "",
@@ -1045,7 +1245,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/5.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1054,7 +1254,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/6": {
             "802.1Q_mode": "",
@@ -1069,7 +1272,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/6.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1078,7 +1281,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/7": {
             "802.1Q_mode": "",
@@ -1093,7 +1299,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/7.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1102,7 +1308,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/8": {
             "802.1Q_mode": "",
@@ -1117,7 +1326,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/8.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1126,7 +1335,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/0/9": {
             "802.1Q_mode": "",
@@ -1141,7 +1353,7 @@
             "untagged_vlan": {}
         },
         "ge-0/0/9.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1150,7 +1362,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-0/2/0": {
             "802.1Q_mode": "",
@@ -1165,7 +1380,7 @@
             "untagged_vlan": {}
         },
         "ge-0/2/0.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1174,7 +1389,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-0/2/1": {
             "802.1Q_mode": "",
@@ -1189,7 +1407,7 @@
             "untagged_vlan": {}
         },
         "ge-0/2/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1198,7 +1416,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "ge-0/2/2": {
             "802.1Q_mode": "",
@@ -1213,7 +1434,7 @@
             "untagged_vlan": {}
         },
         "ge-0/2/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1222,7 +1443,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "ge-0/2/3": {
             "802.1Q_mode": "",
@@ -1237,7 +1461,7 @@
             "untagged_vlan": {}
         },
         "ge-0/2/3.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1246,7 +1470,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "ge-1/0/0": {
             "802.1Q_mode": "",
@@ -1261,7 +1488,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/0.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1270,7 +1497,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/1": {
             "802.1Q_mode": "",
@@ -1285,7 +1515,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1294,7 +1524,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/10": {
             "802.1Q_mode": "",
@@ -1309,7 +1542,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/10.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1318,7 +1551,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/11": {
             "802.1Q_mode": "",
@@ -1333,7 +1569,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/11.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1342,7 +1578,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/12": {
             "802.1Q_mode": "",
@@ -1357,7 +1596,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/12.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1366,7 +1605,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/13": {
             "802.1Q_mode": "",
@@ -1381,7 +1623,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/13.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1390,7 +1632,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/14": {
             "802.1Q_mode": "",
@@ -1405,7 +1650,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/14.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1414,7 +1659,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/15": {
             "802.1Q_mode": "",
@@ -1429,7 +1677,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/15.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1438,7 +1686,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/16": {
             "802.1Q_mode": "",
@@ -1453,7 +1704,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/16.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1462,7 +1713,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/17": {
             "802.1Q_mode": "",
@@ -1477,7 +1731,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/17.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1486,7 +1740,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/18": {
             "802.1Q_mode": "",
@@ -1501,7 +1758,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/18.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1510,7 +1767,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/19": {
             "802.1Q_mode": "",
@@ -1525,7 +1785,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/19.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1534,7 +1794,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/2": {
             "802.1Q_mode": "",
@@ -1549,7 +1812,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1558,7 +1821,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/20": {
             "802.1Q_mode": "",
@@ -1573,7 +1839,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/20.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1582,7 +1848,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/21": {
             "802.1Q_mode": "",
@@ -1597,7 +1866,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/21.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1606,7 +1875,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/22": {
             "802.1Q_mode": "",
@@ -1621,7 +1893,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/22.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1630,7 +1902,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/23": {
             "802.1Q_mode": "",
@@ -1645,7 +1920,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/23.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1654,7 +1929,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/24": {
             "802.1Q_mode": "",
@@ -1669,7 +1947,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/24.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1678,7 +1956,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/25": {
             "802.1Q_mode": "",
@@ -1693,7 +1974,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/25.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1702,7 +1983,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/26": {
             "802.1Q_mode": "",
@@ -1717,7 +2001,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/26.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1726,7 +2010,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/27": {
             "802.1Q_mode": "",
@@ -1741,7 +2028,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/27.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1750,7 +2037,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/28": {
             "802.1Q_mode": "",
@@ -1765,7 +2055,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/28.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1774,7 +2064,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/29": {
             "802.1Q_mode": "",
@@ -1789,7 +2082,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/29.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1798,7 +2091,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/3": {
             "802.1Q_mode": "",
@@ -1813,7 +2109,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/3.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1822,7 +2118,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/30": {
             "802.1Q_mode": "",
@@ -1837,7 +2136,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/30.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1846,7 +2145,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/31": {
             "802.1Q_mode": "",
@@ -1861,7 +2163,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/31.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1870,7 +2172,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/32": {
             "802.1Q_mode": "",
@@ -1885,7 +2190,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/32.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1894,7 +2199,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/33": {
             "802.1Q_mode": "",
@@ -1909,7 +2217,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/33.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -1918,7 +2226,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/34": {
             "802.1Q_mode": "",
@@ -1933,16 +2244,28 @@
             "untagged_vlan": {}
         },
         "ge-1/0/34.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/35": {
             "802.1Q_mode": "",
@@ -1957,16 +2280,28 @@
             "untagged_vlan": {}
         },
         "ge-1/0/35.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/36": {
             "802.1Q_mode": "",
@@ -1981,16 +2316,28 @@
             "untagged_vlan": {}
         },
         "ge-1/0/36.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/37": {
             "802.1Q_mode": "",
@@ -2005,16 +2352,28 @@
             "untagged_vlan": {}
         },
         "ge-1/0/37.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                }
+            ],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/38": {
             "802.1Q_mode": "",
@@ -2029,7 +2388,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/38.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2038,7 +2397,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/39": {
             "802.1Q_mode": "",
@@ -2053,7 +2415,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/39.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2062,7 +2424,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/4": {
             "802.1Q_mode": "",
@@ -2077,7 +2442,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/4.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2086,7 +2451,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/40": {
             "802.1Q_mode": "",
@@ -2101,7 +2469,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/40.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2110,7 +2478,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-1/0/41": {
             "802.1Q_mode": "",
@@ -2125,7 +2496,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/41.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2134,7 +2505,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/42": {
             "802.1Q_mode": "",
@@ -2149,7 +2523,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/42.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2158,7 +2532,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/43": {
             "802.1Q_mode": "",
@@ -2173,14 +2550,39 @@
             "untagged_vlan": {}
         },
         "ge-1/0/43.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "10",
+                    "name": "DESKTOPS"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "16",
+                    "name": "IT_MANAGEMENT"
+                },
+                {
+                    "id": "50",
+                    "name": "VOIP"
+                },
+                {
+                    "id": "11",
+                    "name": "PRINTERS"
+                }
+            ],
             "type": "other",
             "untagged_vlan": {}
         },
@@ -2197,7 +2599,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/44.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2206,7 +2608,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "16",
+                "name": "IT_MANAGEMENT"
+            }
         },
         "ge-1/0/45": {
             "802.1Q_mode": "",
@@ -2221,14 +2626,39 @@
             "untagged_vlan": {}
         },
         "ge-1/0/45.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "tagged",
             "description": "",
             "ip_addresses": [],
             "lag": [],
             "link_status": "True",
             "mac_address": [],
             "mtu": "1514",
-            "tagged_vlans": [],
+            "tagged_vlans": [
+                {
+                    "id": "10",
+                    "name": "DESKTOPS"
+                },
+                {
+                    "id": "30",
+                    "name": "GUEST_WIFI"
+                },
+                {
+                    "id": "20",
+                    "name": "STAFF_WIFI"
+                },
+                {
+                    "id": "16",
+                    "name": "IT_MANAGEMENT"
+                },
+                {
+                    "id": "50",
+                    "name": "VOIP"
+                },
+                {
+                    "id": "11",
+                    "name": "PRINTERS"
+                }
+            ],
             "type": "other",
             "untagged_vlan": {}
         },
@@ -2245,7 +2675,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/46.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2254,7 +2684,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-1/0/47": {
             "802.1Q_mode": "",
@@ -2269,7 +2702,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/47.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2278,7 +2711,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "ge-1/0/5": {
             "802.1Q_mode": "",
@@ -2293,7 +2729,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/5.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2302,7 +2738,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/6": {
             "802.1Q_mode": "",
@@ -2317,7 +2756,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/6.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2326,7 +2765,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/7": {
             "802.1Q_mode": "",
@@ -2341,7 +2783,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/7.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2350,7 +2792,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/8": {
             "802.1Q_mode": "",
@@ -2365,7 +2810,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/8.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2374,7 +2819,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/0/9": {
             "802.1Q_mode": "",
@@ -2389,7 +2837,7 @@
             "untagged_vlan": {}
         },
         "ge-1/0/9.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2398,7 +2846,10 @@
             "mtu": "1514",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "10",
+                "name": "DESKTOPS"
+            }
         },
         "ge-1/2/0": {
             "802.1Q_mode": "",
@@ -2413,7 +2864,7 @@
             "untagged_vlan": {}
         },
         "ge-1/2/0.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2422,7 +2873,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "40",
+                "name": "UNTRUST"
+            }
         },
         "irb": {
             "802.1Q_mode": "",
@@ -2512,7 +2966,7 @@
             "untagged_vlan": {}
         },
         "xe-0/2/0.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2521,7 +2975,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "xe-0/2/1": {
             "802.1Q_mode": "",
@@ -2536,7 +2993,7 @@
             "untagged_vlan": {}
         },
         "xe-0/2/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2545,7 +3002,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "xe-0/2/2": {
             "802.1Q_mode": "",
@@ -2560,7 +3020,7 @@
             "untagged_vlan": {}
         },
         "xe-0/2/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2569,7 +3029,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         },
         "xe-0/2/3": {
             "802.1Q_mode": "",
@@ -2584,7 +3047,7 @@
             "untagged_vlan": {}
         },
         "xe-0/2/3.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -2593,7 +3056,10 @@
             "mtu": "",
             "tagged_vlans": [],
             "type": "other",
-            "untagged_vlan": {}
+            "untagged_vlan": {
+                "id": "1",
+                "name": "default"
+            }
         }
     },
     "serial": "PD3987654321"

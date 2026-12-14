@@ -245,3 +245,99 @@ def junos_get_valid_interfaces(interfaces):
             for unit in interface["units"]:
                 result[f"{interface['name']}.{unit}"] = {}
     return result
+
+
+def _junos_switching_config(interface_config, interface_name):
+    """Get the ethernet-switching settings of a Junos logical interface.
+
+    Junos configures switching on the logical unit (`ge-0/0/1.0`), so a physical interface name returns `None`.
+
+    Args:
+        interface_config: The physical interface entry from `show configuration interfaces | display json`,
+            as a dict or a list holding one dict.
+        interface_name: The interface being processed, e.g. `ge-0/0/1.0`.
+
+    Returns:
+        A `(mode, members, native_vlan)` tuple, or `None` when the unit is not an ethernet-switching port.
+    """
+    if isinstance(interface_config, list):
+        interface_config = interface_config[0] if interface_config else {}
+    if not interface_config or "." not in interface_name:
+        return None
+    unit_name = interface_name.split(".", 1)[1]
+    unit = next((unit for unit in interface_config.get("unit", []) if str(unit.get("name")) == unit_name), {})
+    family = unit.get("family", {})
+    if "ethernet-switching" not in family:
+        return None
+    switching = family["ethernet-switching"] if isinstance(family["ethernet-switching"], dict) else {}
+    # ELS uses `interface-mode`, older EX releases use `port-mode`; Junos defaults to access when neither is set.
+    mode = switching.get("interface-mode") or switching.get("port-mode") or "access"
+    members = switching.get("vlan", {}).get("members", [])
+    if not isinstance(members, list):
+        members = [members]
+    native_vlan = switching.get("native-vlan-id") or interface_config.get("native-vlan-id")
+    return mode, [str(member) for member in members], native_vlan
+
+
+@library.filter
+def junos_interface_mode(interface_config, interface_name):
+    """Get the Nautobot 802.1Q mode of a Junos logical interface.
+
+    Args:
+        interface_config: The physical interface entry from `show configuration interfaces | display json`.
+        interface_name: The interface being processed, e.g. `ge-0/0/1.0`.
+    """
+    switching_config = _junos_switching_config(interface_config, interface_name)
+    if not switching_config:
+        return ""
+    mode, members, _ = switching_config
+    if mode == "access":
+        return InterfaceModeChoices.MODE_ACCESS
+    if any(member.lower() == "all" for member in members):
+        return InterfaceModeChoices.MODE_TAGGED_ALL
+    return InterfaceModeChoices.MODE_TAGGED
+
+
+@library.filter
+def junos_get_vlan_data(interface_config, interface_name, vlan_mapping, tag_type):
+    """Get the tagged or untagged VLANs of a Junos logical interface.
+
+    Junos lists VLAN members by name, by ID, or as a range of IDs, so names are resolved through `vlan_mapping`.
+    A trunk's native VLAN is returned as its untagged VLAN and left out of its tagged VLANs.
+
+    Args:
+        interface_config: The physical interface entry from `show configuration interfaces | display json`.
+        interface_name: The interface being processed, e.g. `ge-0/0/1.0`.
+        vlan_mapping: VLAN names keyed by VLAN ID, from `show vlans | display json`.
+        tag_type: `tagged` to return a list of VLANs, `untagged` to return a single VLAN or `{}`.
+    """
+    empty_result = [] if tag_type == "tagged" else {}
+    switching_config = _junos_switching_config(interface_config, interface_name)
+    if not switching_config:
+        return empty_result
+    mode, members, native_vlan = switching_config
+    if not isinstance(vlan_mapping, dict):
+        vlan_mapping = {}
+    vlan_ids_by_name = {name: vlan_id for vlan_id, name in vlan_mapping.items()}
+
+    def vlan_entry(vlan_id):
+        return {"id": str(vlan_id), "name": vlan_mapping.get(str(vlan_id), f"VLAN{str(vlan_id).zfill(4)}")}
+
+    vlan_ids = []
+    for member in members:
+        if member.lower() == "all":
+            continue
+        if member in vlan_ids_by_name:
+            vlan_ids.append(vlan_ids_by_name[member])
+        elif member.replace("-", "").isdigit():
+            vlan_ids.extend(str(vlan_id) for vlan_id in vlanconfig_to_list(member))
+        else:
+            logger.debug("Unable to resolve VLAN %s on %s to a VLAN ID", member, interface_name)
+
+    if tag_type == "untagged":
+        if mode == "access":
+            return vlan_entry(vlan_ids[0]) if vlan_ids else empty_result
+        return vlan_entry(native_vlan) if native_vlan else empty_result
+    if mode == "access" or any(member.lower() == "all" for member in members):
+        return empty_result
+    return [vlan_entry(vlan_id) for vlan_id in vlan_ids if vlan_id != str(native_vlan)]
