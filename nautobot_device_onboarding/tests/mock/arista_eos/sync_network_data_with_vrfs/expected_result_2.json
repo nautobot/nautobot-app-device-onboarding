@@ -1,0 +1,95 @@
+{
+    "serial": "0123456789ABCDEF0123456789ABCDEF",
+    "interfaces": {
+        "Ethernet2": {
+            "type": "1000base-t",
+            "ip_addresses": [
+                {
+                    "ip_address": "192.0.2.13",
+                    "prefix_length": 30
+                }
+            ],
+            "mtu": "1500",
+            "mac_address": "aa:c1:ab:00:00:02",
+            "description": "Connection to leaf-01",
+            "link_status": "True",
+            "802.1Q_mode": "",
+            "lag": [],
+            "vrf": {
+                "name": "default"
+            }
+        },
+        "Ethernet3": {
+            "type": "1000base-t",
+            "ip_addresses": [
+                {
+                    "ip_address": "192.0.2.17",
+                    "prefix_length": 30
+                }
+            ],
+            "mtu": "1500",
+            "mac_address": "aa:c1:ab:00:00:03",
+            "description": "Connection to leaf-02",
+            "link_status": "True",
+            "802.1Q_mode": "",
+            "lag": [],
+            "vrf": {
+                "name": "default"
+            }
+        },
+        "Ethernet4": {
+            "type": "1000base-t",
+            "ip_addresses": [
+                {
+                    "ip_address": "192.0.2.6",
+                    "prefix_length": 30
+                }
+            ],
+            "mtu": "1500",
+            "mac_address": "aa:c1:ab:00:00:04",
+            "description": "Connection to rtr-01",
+            "link_status": "True",
+            "802.1Q_mode": "",
+            "lag": [],
+            "vrf": {
+                "name": "default"
+            }
+        },
+        "Loopback0": {
+            "type": "other",
+            "ip_addresses": [
+                {
+                    "ip_address": "203.0.113.4",
+                    "prefix_length": 32
+                }
+            ],
+            "mtu": "65535",
+            "mac_address": [],
+            "description": "Connection to loopback",
+            "link_status": "True",
+            "802.1Q_mode": "",
+            "lag": [],
+            "vrf": {
+                "name": "default"
+            }
+        },
+        "Management0": {
+            "type": "1000base-t",
+            "ip_addresses": [
+                {
+                    "ip_address": "198.51.100.1",
+                    "prefix_length": 24
+                }
+            ],
+            "mtu": "1500",
+            "mac_address": "00:1c:73:00:00:05",
+            "description": "MANAGEMENT_DO_NOT_CHANGE",
+            "link_status": "True",
+            "802.1Q_mode": "",
+            "lag": [],
+            "vrf": {
+                "name": "default"
+            }
+        }
+    }
+}

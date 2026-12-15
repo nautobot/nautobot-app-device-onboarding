@@ -127,12 +127,15 @@ sync_network_data:
       - command: "show lldp neighbors detail | json"
         parser: "none"
         jpath: "@"
+        # A port with more than one LLDP neighbor is on a shared segment (e.g. a
+        # management switch), so it has no single point-to-point cable to record.
         post_processor: |
           {% set results = [] %}
           {% for key, value in obj.get('lldpNeighbors', {}).items() %}
-            {% for neighbor in value.get('lldpNeighborInfo', [])[:1] %}
-              {% set intf_info = neighbor.get('neighborInterfaceInfo', {}) %}
-              {% set system_name = neighbor.get('systemName', '') %}
+            {% set neighbors = value.get('lldpNeighborInfo', []) %}
+            {% if neighbors | length == 1 %}
+              {% set intf_info = neighbors[0].get('neighborInterfaceInfo', {}) %}
+              {% set system_name = neighbors[0].get('systemName', '') %}
               {% if intf_info.get('interfaceIdType') == 'interfaceName' and system_name %}
                 {% set _ = results.append({
                   'local_interface': key,
@@ -140,7 +143,7 @@ sync_network_data:
                   'remote_device': system_name | remove_fqdn,
                 }) %}
               {% endif %}
-            {% endfor %}
+            {% endif %}
           {% endfor %}
           {{ results | tojson }}
   software_version:
