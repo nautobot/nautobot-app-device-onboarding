@@ -17,6 +17,7 @@ from nautobot_device_onboarding.jinja_filters import (
     map_interface_type,
     nxos_switchport_mode_to_nautobot_interface_mode,
     parse_junos_ip_address,
+    parse_speed_to_kbps,
     remove_fqdn,
 )
 
@@ -239,6 +240,26 @@ class TestJinjaFilters(unittest.TestCase):
         self.assertEqual(expected_value, actual_value)
 
     @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.interface_mode_logic")
+    def test_get_vlan_data_tagged_range_only_existing_vlans(self, mock_mode):
+        """Trunk allowed ranges only yield VLANs that exist on the device."""
+        mock_mode.return_value = "tagged"
+        expected_value = [{"id": "10", "name": "DATA"}, {"id": "20", "name": "VOICE"}, {"id": "999", "name": "MGMT"}]
+        actual_value = get_vlan_data(
+            [{"access_vlan": "1", "trunking_vlans": ["1-1000"]}],
+            {"10": "DATA", "20": "VOICE", "999": "MGMT", "2000": "OUTSIDE"},
+            "tagged",
+        )
+        self.assertEqual(expected_value, actual_value)
+
+    @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.interface_mode_logic")
+    def test_get_vlan_data_tagged_range_no_vlan_map(self, mock_mode):
+        """Without a VLAN database, fall back to expanding the full trunk range."""
+        mock_mode.return_value = "tagged"
+        expected_value = [{"id": "10", "name": "VLAN0010"}, {"id": "11", "name": "VLAN0011"}]
+        actual_value = get_vlan_data([{"access_vlan": "1", "trunking_vlans": ["10-11"]}], {}, "tagged")
+        self.assertEqual(expected_value, actual_value)
+
+    @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.interface_mode_logic")
     def test_get_vlan_data_access_tagged_vlans_defined_trunking_as_str(self, mock_mode):
         """Get vlan information from an item."""
         mock_mode.return_value = "tagged"
@@ -247,18 +268,18 @@ class TestJinjaFilters(unittest.TestCase):
         self.assertEqual(expected_value, actual_value)
 
     @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.interface_mode_logic")
-    def test_get_vlan_data_access_tagged_vlans_no_name_trunking_as_list(self, mock_mode):
-        """Get vlan information from an item."""
+    def test_get_vlan_data_tagged_vlan_missing_from_device_trunking_as_list(self, mock_mode):
+        """Trunk VLANs that don't exist in the device's VLAN database are skipped."""
         mock_mode.return_value = "tagged"
-        expected_value = [{"id": "12", "name": "VLAN0012"}]
+        expected_value = []
         actual_value = get_vlan_data([{"access_vlan": "10", "trunking_vlans": ["12"]}], {"10": "DATA"}, "tagged")
         self.assertEqual(expected_value, actual_value)
 
     @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.interface_mode_logic")
-    def test_get_vlan_data_access_tagged_vlans_no_name_trunking_as_str(self, mock_mode):
-        """Get vlan information from an item."""
+    def test_get_vlan_data_tagged_vlan_missing_from_device_trunking_as_str(self, mock_mode):
+        """Trunk VLANs that don't exist in the device's VLAN database are skipped."""
         mock_mode.return_value = "tagged"
-        expected_value = [{"id": "12", "name": "VLAN0012"}]
+        expected_value = []
         actual_value = get_vlan_data([{"access_vlan": "10", "trunking_vlans": "12"}], {"10": "DATA"}, "tagged")
         self.assertEqual(expected_value, actual_value)
 
@@ -290,3 +311,33 @@ class TestJinjaFilters(unittest.TestCase):
     def test_remove_fqdn(self):
         """Remove the FQDN from the hostname."""
         self.assertEqual(remove_fqdn("foo.example.com"), "foo")
+
+    def test_parse_speed_to_kbps_mbps(self):
+        """Convert a device-reported Mb/s speed string into Kbps."""
+        self.assertEqual(parse_speed_to_kbps("1000 Mb/s"), 1000000)
+
+    def test_parse_speed_to_kbps_10gbps(self):
+        """Convert a device-reported 10 Gb speed string into Kbps."""
+        self.assertEqual(parse_speed_to_kbps("10000 Mb/s"), 10000000)
+
+    def test_parse_speed_to_kbps_zero(self):
+        """A reported speed of 0 is still a valid, parsable speed."""
+        self.assertEqual(parse_speed_to_kbps("0 Mb/s"), 0)
+
+    def test_parse_speed_to_kbps_empty_string(self):
+        """An empty speed string (e.g. VLAN SVIs on AOS-CX) returns None."""
+        self.assertIsNone(parse_speed_to_kbps(""))
+
+    def test_parse_speed_to_kbps_whitespace_only(self):
+        """A whitespace-only speed string returns None."""
+        self.assertIsNone(parse_speed_to_kbps("   "))
+
+    def test_parse_speed_to_kbps_none(self):
+        """A None speed value returns None."""
+        self.assertIsNone(parse_speed_to_kbps(None))
+
+    @unittest.mock.patch("nautobot_device_onboarding.jinja_filters.logger")
+    def test_parse_speed_to_kbps_unparseable_value_logs_warning(self, mock_logger):
+        """An unparseable speed value returns None and logs a warning instead of raising."""
+        self.assertIsNone(parse_speed_to_kbps("not-a-speed"))
+        mock_logger.warning.assert_called_once()
