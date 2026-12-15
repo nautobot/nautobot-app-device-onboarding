@@ -909,6 +909,21 @@
                         }
                     }
                 ]
+            },
+            "Ethernet6": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00aa.0002",
+                        "systemName": "veos-4.lab.local",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"\"",
+                            "interfaceId_v2": ""
+                        }
+                    }
+                ]
             }
         }
     }

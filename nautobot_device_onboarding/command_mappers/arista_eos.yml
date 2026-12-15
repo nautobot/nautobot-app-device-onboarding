@@ -136,10 +136,11 @@ sync_network_data:
             {% if neighbors | length == 1 %}
               {% set intf_info = neighbors[0].get('neighborInterfaceInfo', {}) %}
               {% set system_name = neighbors[0].get('systemName', '') %}
-              {% if intf_info.get('interfaceIdType') == 'interfaceName' and system_name %}
+              {% set remote_interface = (intf_info.get('interfaceId') or '') | replace('"', '') %}
+              {% if intf_info.get('interfaceIdType') == 'interfaceName' and remote_interface and system_name %}
                 {% set _ = results.append({
                   'local_interface': key,
-                  'remote_interface': intf_info.get('interfaceId', '') | replace('"', ''),
+                  'remote_interface': remote_interface,
                   'remote_device': system_name | remove_fqdn,
                 }) %}
               {% endif %}
