@@ -886,7 +886,8 @@ class SyncNetworkDataNetworkAdapter(diffsync.Adapter):
                         adapter=self,
                         device__name=hostname,
                         name=interface_name,
-                        untagged_vlan=interface_data["untagged_vlan"],
+                        # A command mapper without `iterable_type: dict` returns [] when there is no untagged VLAN.
+                        untagged_vlan=interface_data["untagged_vlan"] or {},
                     )
                     self.add(network_untagged_vlan_to_interface)
 

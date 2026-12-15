@@ -56,7 +56,7 @@
             "type": "other"
         },
         "ge-0/0/1.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],
@@ -76,7 +76,7 @@
             "type": "other"
         },
         "ge-0/0/2.0": {
-            "802.1Q_mode": "",
+            "802.1Q_mode": "access",
             "description": "",
             "ip_addresses": [],
             "lag": [],

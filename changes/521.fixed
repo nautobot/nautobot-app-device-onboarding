@@ -1,0 +1,2 @@
+Fixed the `Sync Network Data From Network` job not syncing VLANs for Juniper Junos devices.
+Fixed the `Sync Network Data From Network` job not setting the 802.1Q mode of Juniper Junos switch interfaces.

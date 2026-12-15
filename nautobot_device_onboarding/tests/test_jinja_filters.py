@@ -13,6 +13,8 @@ from nautobot_device_onboarding.jinja_filters import (
     get_vlan_data,
     interface_mode_logic,
     interface_status_to_bool,
+    junos_get_vlan_data,
+    junos_interface_mode,
     key_exist_or_default,
     map_interface_type,
     nxos_switchport_mode_to_nautobot_interface_mode,
@@ -341,3 +343,115 @@ class TestJinjaFilters(unittest.TestCase):
         """An unparseable speed value returns None and logs a warning instead of raising."""
         self.assertIsNone(parse_speed_to_kbps("not-a-speed"))
         mock_logger.warning.assert_called_once()
+
+
+def _junos_interface(switching=None, native_vlan_id=None, unit_name=0):
+    """Build a physical interface entry shaped like `show configuration interfaces | display json`."""
+    interface = {"name": "ge-0/0/1", "unit": [{"name": unit_name, "family": {}}]}
+    if switching is not None:
+        interface["unit"][0]["family"]["ethernet-switching"] = switching
+    if native_vlan_id is not None:
+        interface["native-vlan-id"] = native_vlan_id
+    return [interface]
+
+
+class TestJunosVlanFilters(unittest.TestCase):
+    """Test the Junos 802.1Q mode and VLAN filters."""
+
+    vlan_map = {"10": "DESKTOPS", "16": "IT_MANAGEMENT", "20": "STAFF_WIFI", "30": "GUEST_WIFI"}
+
+    def test_junos_interface_mode(self):
+        cases = [
+            ("access", _junos_interface({"interface-mode": "access"}), "ge-0/0/1.0", InterfaceModeChoices.MODE_ACCESS),
+            ("default is access", _junos_interface({"vlan": {"members": ["DESKTOPS"]}}), "ge-0/0/1.0", "access"),
+            ("legacy port-mode", _junos_interface({"port-mode": "trunk"}), "ge-0/0/1.0", "tagged"),
+            (
+                "trunk",
+                _junos_interface({"interface-mode": "trunk", "vlan": {"members": ["STAFF_WIFI"]}}),
+                "ge-0/0/1.0",
+                "tagged",
+            ),
+            (
+                "trunk all",
+                _junos_interface({"interface-mode": "trunk", "vlan": {"members": ["all"]}}),
+                "ge-0/0/1.0",
+                "tagged-all",
+            ),
+            ("physical interface", _junos_interface({"interface-mode": "access"}), "ge-0/0/1", ""),
+            ("other unit", _junos_interface({"interface-mode": "access"}), "ge-0/0/1.100", ""),
+            ("not switching", _junos_interface(), "ge-0/0/1.0", ""),
+            ("not in config", [], "ge-0/0/1.0", ""),
+        ]
+        for name, interface_config, interface_name, expected in cases:
+            with self.subTest(name):
+                self.assertEqual(expected, junos_interface_mode(interface_config, interface_name))
+
+    def test_junos_get_vlan_data(self):
+        trunk = {"interface-mode": "trunk", "vlan": {"members": ["STAFF_WIFI", "IT_MANAGEMENT", "GUEST_WIFI"]}}
+        cases = [
+            (
+                "access by name",
+                _junos_interface({"interface-mode": "access", "vlan": {"members": ["DESKTOPS"]}}),
+                {"id": "10", "name": "DESKTOPS"},
+                [],
+            ),
+            (
+                "access by id not in vlan map",
+                _junos_interface({"vlan": {"members": ["99"]}}),
+                {"id": "99", "name": "VLAN0099"},
+                [],
+            ),
+            (
+                "trunk with native vlan",
+                _junos_interface(trunk, native_vlan_id=16),
+                {"id": "16", "name": "IT_MANAGEMENT"},
+                [{"id": "20", "name": "STAFF_WIFI"}, {"id": "30", "name": "GUEST_WIFI"}],
+            ),
+            (
+                "trunk without native vlan",
+                _junos_interface(trunk),
+                {},
+                [
+                    {"id": "20", "name": "STAFF_WIFI"},
+                    {"id": "16", "name": "IT_MANAGEMENT"},
+                    {"id": "30", "name": "GUEST_WIFI"},
+                ],
+            ),
+            (
+                "trunk with id range",
+                _junos_interface({"interface-mode": "trunk", "vlan": {"members": ["20-22"]}}),
+                {},
+                [
+                    {"id": "20", "name": "STAFF_WIFI"},
+                    {"id": "21", "name": "VLAN0021"},
+                    {"id": "22", "name": "VLAN0022"},
+                ],
+            ),
+            (
+                "trunk all",
+                _junos_interface({"interface-mode": "trunk", "vlan": {"members": ["all"]}}, native_vlan_id=16),
+                {"id": "16", "name": "IT_MANAGEMENT"},
+                [],
+            ),
+            (
+                "unresolvable name",
+                _junos_interface({"interface-mode": "access", "vlan": {"members": ["UNKNOWN"]}}),
+                {},
+                [],
+            ),
+            ("not switching", _junos_interface(), {}, []),
+        ]
+        for name, interface_config, expected_untagged, expected_tagged in cases:
+            with self.subTest(name):
+                self.assertEqual(
+                    expected_untagged, junos_get_vlan_data(interface_config, "ge-0/0/1.0", self.vlan_map, "untagged")
+                )
+                self.assertEqual(
+                    expected_tagged, junos_get_vlan_data(interface_config, "ge-0/0/1.0", self.vlan_map, "tagged")
+                )
+
+    def test_junos_get_vlan_data_physical_interface(self):
+        """VLANs are assigned to the logical unit, never to the physical interface."""
+        interface_config = _junos_interface({"interface-mode": "access", "vlan": {"members": ["DESKTOPS"]}})
+        self.assertEqual({}, junos_get_vlan_data(interface_config, "ge-0/0/1", self.vlan_map, "untagged"))
+        self.assertEqual([], junos_get_vlan_data(interface_config, "ge-0/0/1", self.vlan_map, "tagged"))

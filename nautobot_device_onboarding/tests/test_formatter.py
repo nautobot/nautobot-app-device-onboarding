@@ -5,12 +5,15 @@ import os
 import unittest
 from unittest.mock import patch
 
+import jmespath
 import yaml
+from jdiff.utils.jmespath_parsers import jmespath_value_parser
 from nautobot.extras.models import GitRepository
 from nornir.core.inventory import ConnectionOptions, Defaults, Host
 
 from nautobot_device_onboarding.nornir_plays.formatter import (
     extract_and_post_process,
+    get_django_env,
     normalize_processed_data,
     perform_data_extraction,
 )
@@ -706,6 +709,102 @@ class TestFormatterSyncNetworkDataWithVlans(unittest.TestCase):
                                 job_debug=False,
                             )
                             self.assertEqual(expected_parsed_result, actual_result)
+
+    def test_perform_data_extraction_juniper_junos_vlans(self):
+        """Junos VLANs are parsed from the device output, not left empty."""
+        self.host.platform = "juniper_junos"
+        with open(f"{MOCK_DIR}/juniper_junos/command_getter_result_7.json", "r", encoding="utf-8") as command_info:
+            command_outputs = json.loads(command_info.read())
+        self.assertTrue(command_outputs["show vlans | display json"], "fixture must exercise `show vlans` parsing")
+
+        interfaces = perform_data_extraction(
+            self.host,
+            self.platform_parsing_info["juniper_junos"]["sync_network_data"],
+            command_outputs,
+            job_debug=False,
+        )["interfaces"]
+
+        access_port = interfaces["ge-0/0/27.0"]
+        self.assertEqual("access", access_port["802.1Q_mode"])
+        self.assertEqual({"id": "10", "name": "DESKTOPS"}, access_port["untagged_vlan"])
+        self.assertEqual([], access_port["tagged_vlans"])
+        trunk_port = interfaces["ge-0/0/34.0"]
+        self.assertEqual("tagged", trunk_port["802.1Q_mode"])
+        self.assertEqual({"id": "16", "name": "IT_MANAGEMENT"}, trunk_port["untagged_vlan"])
+        self.assertEqual(
+            [{"id": "20", "name": "STAFF_WIFI"}, {"id": "30", "name": "GUEST_WIFI"}], trunk_port["tagged_vlans"]
+        )
+
+
+class TestJunosVlanMap(unittest.TestCase):
+    """The Junos `vlan_map` pre-processor against real `show vlans | display json` output."""
+
+    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository.objects.get")
+    def setUp(self, mock_repo_get):
+        mock_repo_get.side_effect = GitRepository.DoesNotExist
+        pre_processor = add_platform_parsing_info()["juniper_junos"]["sync_network_data"]["pre_processor"]
+        self.vlan_map_command = pre_processor["vlan_map"]["commands"][0]
+
+    def _extract_vlan_map(self, command_output):
+        _, vlan_map = extract_and_post_process(
+            command_output,
+            self.vlan_map_command,
+            {"obj": "198.51.100.1", "original_host": "198.51.100.1"},
+            self.vlan_map_command.get("iterable_type"),
+            False,
+        )
+        return vlan_map
+
+    def test_vlan_map_from_els_brief_output(self):
+        """Anonymized capture from an EX virtual chassis on Junos 21.4 (issue #521)."""
+        with open(
+            f"{MOCK_DIR}/juniper_junos/show_vlans/command_output_els_brief.json", "r", encoding="utf-8"
+        ) as command_info:
+            command_output = json.loads(command_info.read())["show vlans | display json"]
+        groups = command_output["l2ng-l2ald-vlan-instance-information"][0]["l2ng-l2ald-vlan-instance-group"]
+        expected = {
+            group["l2ng-l2rtb-vlan-tag"][0]["data"]: group["l2ng-l2rtb-vlan-name"][0]["data"] for group in groups
+        }
+
+        vlan_map = self._extract_vlan_map(command_output)
+
+        self.assertEqual(58, len(vlan_map))
+        self.assertEqual(expected, vlan_map)
+        self.assertEqual("default", vlan_map["1"])
+
+    def test_vlan_map_from_unsupported_output(self):
+        """Output the jpath cannot parse produces an empty map instead of an error."""
+        cases = {
+            "legacy EX format": {"vlan-information": [{"vlan": [{"vlan-name": [{"data": "default"}]}]}]},
+            "command not supported": "error: syntax error, expecting <command>: vlans",
+        }
+        for name, command_output in cases.items():
+            with self.subTest(name):
+                self.assertEqual({}, self._extract_vlan_map(command_output))
+
+
+class TestCommandMapperJpaths(unittest.TestCase):
+    """Every jpath in the bundled command mappers must be valid JMESPath."""
+
+    @patch("nautobot_device_onboarding.nornir_plays.transform.GitRepository.objects.get")
+    def test_all_jpaths_compile(self, mock_repo_get):
+        """An invalid jpath is only reported when a device returns output, so check them all up front."""
+        mock_repo_get.side_effect = GitRepository.DoesNotExist
+        j2_env = get_django_env()
+        context = {"current_key": "GigabitEthernet0/1.100", "obj": "198.51.100.1", "original_host": "198.51.100.1"}
+        for platform, platform_info in add_platform_parsing_info().items():
+            for job_type, fields in platform_info.items():
+                command_entries = []
+                for field_name, field_data in fields.items():
+                    nested = field_data.items() if field_name == "pre_processor" else [(field_name, field_data)]
+                    for name, data in nested:
+                        commands = data["commands"] if isinstance(data["commands"], list) else [data["commands"]]
+                        command_entries.extend((name, command) for command in commands)
+                for name, command in command_entries:
+                    with self.subTest(platform=platform, job_type=job_type, field=name, command=command["command"]):
+                        rendered = j2_env.from_string(command["jpath"]).render(**context)
+                        # jdiff strips its `$reference_key$` anchors before handing the path to jmespath.
+                        jmespath.compile(jmespath_value_parser(rendered).replace("$", ""))
 
 
 @unittest.skip(reason="Todo test sync network data with all options.")

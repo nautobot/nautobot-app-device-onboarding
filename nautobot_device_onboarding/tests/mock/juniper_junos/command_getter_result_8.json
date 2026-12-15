@@ -10498,7 +10498,58 @@
             }
         ]
     },
-    "show vlans | display json": [],
+    "show vlans | display json": {
+        "l2ng-l2ald-vlan-instance-information": [
+            {
+                "attributes": {
+                    "xmlns": "http://xml.juniper.net/junos/21.4R0/junos-l2al",
+                    "junos:style": "brief"
+                },
+                "l2ng-l2ald-vlan-instance-group": [
+                    {
+                        "l2ng-l2rtb-brief-summary": [
+                            {
+                                "data": [
+                                    null
+                                ]
+                            }
+                        ],
+                        "l2ng-l2rtb-name": [
+                            {
+                                "data": "default-switch"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-name": [
+                            {
+                                "data": "vlan-trust"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-tag": [
+                            {
+                                "data": "3"
+                            }
+                        ],
+                        "l2ng-l2rtb-vlan-member": [
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/1.0*"
+                                    }
+                                ]
+                            },
+                            {
+                                "l2ng-l2rtb-vlan-member-interface": [
+                                    {
+                                        "data": "ge-0/0/2.0*"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
     "show lldp neighbors | display json": {
         "lldp-neighbors-information": [
             {
