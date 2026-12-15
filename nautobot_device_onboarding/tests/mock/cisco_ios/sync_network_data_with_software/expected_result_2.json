@@ -100,7 +100,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "2c3f.3899.1506",
             "mtu": "1500",
             "type": "1000base-t"
@@ -115,7 +115,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "2c3f.3899.1507",
             "mtu": "1500",
             "type": "1000base-t"
@@ -130,7 +130,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "2c3f.3899.1508",
             "mtu": "1500",
             "type": "1000base-t"
@@ -145,7 +145,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "2c3f.3899.1509",
             "mtu": "1500",
             "type": "1000base-t"
