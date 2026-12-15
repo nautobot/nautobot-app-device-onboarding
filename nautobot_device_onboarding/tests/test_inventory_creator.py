@@ -80,9 +80,44 @@ class TestInventoryCreator(unittest.TestCase):
 
     @patch("nautobot_device_onboarding.nornir_plays.inventory_creator.NETMIKO_EXTRAS", {"fast_cli": False})
     def test_set_inventory_without_secret(self):
-        """Ensure that when secret is not provided, NETMIKO_EXTRAS is used as-is."""
+        """Ensure that when secret is not provided and NETMIKO_EXTRAS has no secret, password is used as fallback."""
         inv, exception = _set_inventory(self.host_ip, self.platform, self.port, self.username, self.password)
-        # Verify secret is NOT in the netmiko connection options extras
+        netmiko_extras = inv["198.51.100.1"].connection_options["netmiko"].extras
+        self.assertEqual(netmiko_extras["secret"], self.password)
+        self.assertEqual(netmiko_extras["fast_cli"], False)
+        self.assertIsNone(exception)
+
+    @patch(
+        "nautobot_device_onboarding.nornir_plays.inventory_creator.NETMIKO_EXTRAS",
+        {"fast_cli": False, "secret": "extras_secret"},
+    )
+    def test_set_inventory_respects_netmiko_extras_secret(self):
+        """Ensure an existing secret in NETMIKO_EXTRAS is preserved when Secrets Group has no secret."""
+        inv, exception = _set_inventory(self.host_ip, self.platform, self.port, self.username, self.password)
+        netmiko_extras = inv["198.51.100.1"].connection_options["netmiko"].extras
+        self.assertEqual(netmiko_extras["secret"], "extras_secret")
+        self.assertEqual(netmiko_extras["fast_cli"], False)
+        self.assertIsNone(exception)
+
+    @patch(
+        "nautobot_device_onboarding.nornir_plays.inventory_creator.NETMIKO_EXTRAS",
+        {"fast_cli": False, "secret": "extras_secret"},
+    )
+    def test_set_inventory_secret_overrides_netmiko_extras_secret(self):
+        """Ensure an explicit Secrets Group enable secret overrides NETMIKO_EXTRAS secret."""
+        secret = "enable_password"  # nosec
+        inv, exception = _set_inventory(
+            self.host_ip, self.platform, self.port, self.username, self.password, secret=secret
+        )
+        netmiko_extras = inv["198.51.100.1"].connection_options["netmiko"].extras
+        self.assertEqual(netmiko_extras["secret"], secret)
+        self.assertEqual(netmiko_extras["fast_cli"], False)
+        self.assertIsNone(exception)
+
+    @patch("nautobot_device_onboarding.nornir_plays.inventory_creator.NETMIKO_EXTRAS", {"fast_cli": False})
+    def test_set_inventory_without_secret_or_password(self):
+        """Ensure secret is not added to extras when neither secret, NETMIKO_EXTRAS secret, nor password is set."""
+        inv, exception = _set_inventory(self.host_ip, self.platform, self.port, self.username, None)
         netmiko_extras = inv["198.51.100.1"].connection_options["netmiko"].extras
         self.assertNotIn("secret", netmiko_extras)
         self.assertEqual(netmiko_extras["fast_cli"], False)

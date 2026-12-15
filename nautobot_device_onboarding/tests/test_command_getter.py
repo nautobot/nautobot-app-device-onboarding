@@ -75,25 +75,46 @@ class TestNetmikoEnableModeConfiguration(unittest.TestCase):
             "cisco_ios", ["cisco_c2960"], {"nautobot_platform_name": "cisco_c2960"}
         )
         self.assertTrue(enable)
-        logger.info.assert_called_once_with("Nautobot Platform 'cisco_c2960' enable mode: enabled")
+        logger.info.assert_called_once_with("test-host: Nautobot Platform 'cisco_c2960' enable mode: enabled")
 
     def test_unlisted_nautobot_platform_name_sharing_transport_disables_enable_mode(self):
         enable, logger = self._run_single_raw_command(
             "cisco_ios", ["cisco_c2960"], {"nautobot_platform_name": "cisco_c3850"}
         )
         self.assertFalse(enable)
-        logger.info.assert_called_once_with("Nautobot Platform 'cisco_c3850' enable mode: disabled")
+        logger.info.assert_not_called()
+        logger.debug.assert_any_call("test-host: Nautobot Platform 'cisco_c3850' enable mode: disabled")
 
     def test_orm_inventory_platform_name_enables_enable_mode(self):
         device = SimpleNamespace(platform=SimpleNamespace(name="cisco_c2960"))
         enable, logger = self._run_single_raw_command("cisco_ios", ["cisco_c2960"], {"obj": device})
         self.assertTrue(enable)
-        logger.info.assert_called_once_with("Nautobot Platform 'cisco_c2960' enable mode: enabled")
+        logger.info.assert_called_once_with("test-host: Nautobot Platform 'cisco_c2960' enable mode: enabled")
 
     def test_missing_nautobot_platform_name_disables_enable_mode(self):
         enable, logger = self._run_single_raw_command("cisco_ios", ["cisco_c2960"], {})
         self.assertFalse(enable)
-        logger.info.assert_called_once_with("Nautobot Platform unavailable; enable mode: disabled")
+        logger.info.assert_not_called()
+        logger.debug.assert_any_call("test-host: Nautobot Platform unavailable; enable mode: disabled")
+
+    def test_string_configured_platform_enables_exact_match(self):
+        enable, logger = self._run_single_raw_command(
+            "cisco_ios", "cisco_c2960", {"nautobot_platform_name": "cisco_c2960"}
+        )
+        self.assertTrue(enable)
+        logger.info.assert_called_once_with("test-host: Nautobot Platform 'cisco_c2960' enable mode: enabled")
+
+    def test_string_configured_platform_does_not_substring_match(self):
+        enable, logger = self._run_single_raw_command("cisco_ios", "cisco_c2960", {"nautobot_platform_name": "cisco"})
+        self.assertFalse(enable)
+        logger.info.assert_not_called()
+        logger.debug.assert_any_call("test-host: Nautobot Platform 'cisco' enable mode: disabled")
+
+    def test_none_configured_platforms_disables_enable_mode(self):
+        enable, logger = self._run_single_raw_command("cisco_ios", None, {"nautobot_platform_name": "cisco_c2960"})
+        self.assertFalse(enable)
+        logger.info.assert_not_called()
+        logger.debug.assert_any_call("test-host: Nautobot Platform 'cisco_c2960' enable mode: disabled")
 
 
 class TestGetCommandsToRun(unittest.TestCase):
@@ -322,6 +343,7 @@ class TestSSHCredParsing(TransactionTestCase):
 
     def setUp(self):  # pylint: disable=invalid-name
         """Initialize test case."""
+        _parse_credentials.cache_clear()
         username_secret, _ = Secret.objects.get_or_create(
             name="username", provider="environment-variable", parameters={"variable": "DEVICE_USER"}
         )
@@ -367,13 +389,13 @@ class TestSSHCredParsing(TransactionTestCase):
 
     @patch.dict(os.environ, {"DEVICE_USER": "admin", "DEVICE_PASS": "worstP$$w0rd"})
     def test_parse_user_and_pass(self):
-        """Extract correct user and password from secretgroup env-vars, enable secret falls back to password"""
+        """Extract correct user and password from secretgroup env-vars, enable secret is None when not defined."""
         assert _parse_credentials(
             secrets_group=self.secrets_group, logger=NornirLogger(job_result=MagicMock(), log_level=1)
         ) == (
             "admin",
             "worstP$$w0rd",
-            "worstP$$w0rd",  # enable secret falls back to password when not defined
+            None,
         )
 
     @patch.dict(os.environ, {"DEVICE_USER": "admin", "DEVICE_PASS": "worstP$$w0rd", "DEVICE_SECRET": "enableP$$w0rd"})
@@ -393,19 +415,39 @@ class TestSSHCredParsing(TransactionTestCase):
         mock_job_result = MagicMock()
         assert _parse_credentials(
             secrets_group=self.secrets_group, logger=NornirLogger(job_result=mock_job_result, log_level=1)
-        ) == ("admin", None, None)  # secret is also None when password is None
+        ) == ("admin", None, None)
         mock_job_result.log.assert_called_with("Missing credentials for ['password']", level_choice="debug")
+
+    def test_parse_credentials_logs_warnings_on_errors(self):
+        """Log warnings when secret retrieval raises unexpected exceptions for credentials or enable secret."""
+        mock_secrets_group = MagicMock()
+        mock_secrets_group.name = "failing secrets group"
+        mock_secrets_group.get_secret_value.side_effect = [
+            RuntimeError("username lookup error"),
+            RuntimeError("secret lookup error"),
+        ]
+        mock_logger = MagicMock()
+
+        result = _parse_credentials(secrets_group=mock_secrets_group, logger=mock_logger)
+
+        self.assertEqual(result, (None, None, None))
+        mock_logger.warning.assert_any_call(
+            "Error processing credentials from secrets group failing secrets group: username lookup error"
+        )
+        mock_logger.warning.assert_any_call(
+            "Error processing enable secret from secrets group failing secrets group: secret lookup error"
+        )
 
     @patch(
         "nautobot_device_onboarding.nornir_plays.command_getter.settings",
         MagicMock(NAPALM_USERNAME="napalm_admin", NAPALM_PASSWORD="napalmP$$w0rd"),
     )
     def test_parse_napalm_creds(self):
-        """When no secrets group is provided, fallback to napalm creds, enable secret falls back to password"""
+        """When no secrets group is provided, fallback to napalm creds and return None for enable secret."""
         assert _parse_credentials(secrets_group=None, logger=NornirLogger(job_result=None, log_level=1)) == (
             "napalm_admin",
             "napalmP$$w0rd",
-            "napalmP$$w0rd",  # enable secret falls back to password
+            None,
         )
 
 
@@ -517,3 +559,75 @@ class TestNetmikoSendCommandsEarlyReturns(unittest.TestCase):
         self.assertIsInstance(result, Result)
         self.assertTrue(result.failed)
         self.assertEqual(result.result, "test-host SSH Timeout Occured.")
+
+    @patch(
+        "nautobot_device_onboarding.nornir_plays.command_getter._get_commands_to_run",
+        MagicMock(
+            return_value=[
+                {"command": "show version", "parser": "raw"},
+                {"command": "show interfaces", "parser": "raw"},
+            ]
+        ),
+    )
+    def test_enable_mode_failure_returns_failed_result_and_stops_remaining_commands(self):
+        task = MagicMock()
+        task.host.name = "test-host"
+        task.host.platform = "cisco_ios"
+        task.host.data = {"nautobot_platform_name": "cisco_c2960"}
+        sub_result = MagicMock()
+        sub_result.exception = ValueError(
+            "Failed to enter enable mode. Please ensure you pass the 'secret' argument to ConnectHandler."
+        )
+        task.results = [sub_result]
+        task.run.side_effect = NornirSubTaskError(task=task, result=MagicMock())
+        nautobot_job = MagicMock()
+        nautobot_job.connectivity_test = False
+        nautobot_job.fail_job_on_task_failure = False
+        yaml_data = {"cisco_ios": {"sync_devices": {"command": "show version", "parser": "raw"}}}
+
+        with override_settings(
+            PLUGINS_CONFIG={
+                **settings.PLUGINS_CONFIG,
+                "nautobot_device_onboarding": {"netmiko_enable_mode_platforms": ["cisco_c2960"]},
+            }
+        ):
+            result = netmiko_send_commands(task, yaml_data, "sync_devices", MagicMock(), nautobot_job)
+
+        self.assertIsInstance(result, Result)
+        self.assertTrue(result.failed)
+        self.assertEqual(result.result, "test-host failed to enter enable mode. Verify the enable secret.")
+        self.assertEqual(task.run.call_count, 1)
+
+    @patch(
+        "nautobot_device_onboarding.nornir_plays.command_getter._get_commands_to_run",
+        MagicMock(
+            return_value=[
+                {"command": "show version", "parser": "raw"},
+                {"command": "show interfaces", "parser": "raw"},
+            ]
+        ),
+    )
+    def test_value_error_without_enable_mode_does_not_fail_early(self):
+        task = MagicMock()
+        task.host.name = "test-host"
+        task.host.platform = "cisco_ios"
+        task.host.data = {}
+        sub_result_1 = MagicMock()
+        sub_result_1.exception = ValueError("Failed to enter enable mode.")
+        sub_result_2 = MagicMock()
+        sub_result_2.exception = ValueError("Failed to enter enable mode.")
+        task.results = [sub_result_1, sub_result_2]
+        task.run.side_effect = NornirSubTaskError(task=task, result=MagicMock())
+        nautobot_job = MagicMock()
+        nautobot_job.connectivity_test = False
+        nautobot_job.fail_job_on_task_failure = False
+        yaml_data = {"cisco_ios": {"sync_devices": {"command": "show version", "parser": "raw"}}}
+
+        result = netmiko_send_commands(task, yaml_data, "sync_devices", MagicMock(), nautobot_job)
+
+        self.assertIsNone(result)
+        self.assertEqual(task.run.call_count, 2)
+        self.assertEqual(task.results[0].result, [])
+        self.assertFalse(task.results[0].failed)
+        self.assertEqual(task.results[1].result, [])
+        self.assertFalse(task.results[1].failed)

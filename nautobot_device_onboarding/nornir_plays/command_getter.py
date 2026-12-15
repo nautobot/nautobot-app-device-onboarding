@@ -128,8 +128,30 @@ def _get_nautobot_platform_name(task: Task) -> str | None:
 
 def _platform_requires_enable_mode(platform_name: str | None) -> bool:
     """Return whether Netmiko enable mode is configured for a Nautobot Platform name."""
-    enabled_platforms = settings.PLUGINS_CONFIG["nautobot_device_onboarding"].get("netmiko_enable_mode_platforms", [])
+    enabled_platforms = settings.PLUGINS_CONFIG["nautobot_device_onboarding"].get("netmiko_enable_mode_platforms") or []
+    if isinstance(enabled_platforms, str):
+        enabled_platforms = [enabled_platforms]
     return platform_name is not None and platform_name in enabled_platforms
+
+
+def _get_early_subtask_failure_result(task: Task, subtask_exc: Exception, enable_mode: bool) -> Result | None:
+    """Return a failed Result for terminal Netmiko subtask exceptions, or None to continue."""
+    exc_name = type(subtask_exc).__name__
+    if exc_name == "NetmikoAuthenticationException":
+        return Result(host=task.host, result=f"{task.host.name} failed authentication.", failed=True)
+    if exc_name == "NetmikoTimeoutException":
+        return Result(host=task.host, result=f"{task.host.name} SSH Timeout Occured.", failed=True)
+    if (
+        enable_mode
+        and isinstance(subtask_exc, ValueError)
+        and "failed to enter enable mode" in str(subtask_exc).lower()
+    ):
+        return Result(
+            host=task.host,
+            result=f"{task.host.name} failed to enter enable mode. Verify the enable secret.",
+            failed=True,
+        )
+    return None
 
 
 @close_threaded_db_connections
@@ -141,10 +163,12 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
         return Result(host=task.host, result=f"{task.host.name} has a unsupported platform set.", failed=True)
     platform_name = _get_nautobot_platform_name(task)
     enable_mode = _platform_requires_enable_mode(platform_name)
-    if platform_name is not None:
-        logger.info(f"Nautobot Platform '{platform_name}' enable mode: {'enabled' if enable_mode else 'disabled'}")
+    if enable_mode:
+        logger.info(f"{task.host.name}: Nautobot Platform '{platform_name}' enable mode: enabled")
+    elif platform_name is not None:
+        logger.debug(f"{task.host.name}: Nautobot Platform '{platform_name}' enable mode: disabled")
     else:
-        logger.info(f"Nautobot Platform unavailable; enable mode: {'enabled' if enable_mode else 'disabled'}")
+        logger.debug(f"{task.host.name}: Nautobot Platform unavailable; enable mode: disabled")
     if not command_getter_yaml_data[task.host.platform].get(command_getter_job):
         return Result(
             host=task.host, result=f"{task.host.name} has missing definitions in command_mapper YAML file.", failed=True
@@ -283,10 +307,9 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
                 raise
             # These exceptions indicate that the device is unreachable or the credentials are incorrect.
             # We should fail the task early to avoid trying all commands on a device that is unreachable.
-            if type(task.results[result_idx].exception).__name__ == "NetmikoAuthenticationException":
-                return Result(host=task.host, result=f"{task.host.name} failed authentication.", failed=True)
-            if type(task.results[result_idx].exception).__name__ == "NetmikoTimeoutException":
-                return Result(host=task.host, result=f"{task.host.name} SSH Timeout Occured.", failed=True)
+            early_failure = _get_early_subtask_failure_result(task, task.results[result_idx].exception, enable_mode)
+            if early_failure is not None:
+                return early_failure
             # We don't want to fail the entire subtask if SubTaskError is hit, set result to empty list and failed to False
             # Handle this type or result latter in the ETL process.
             task.results[result_idx].result = []
@@ -294,8 +317,13 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
 
 
 @lru_cache(maxsize=None)
-def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirLogger = None) -> Tuple[str, str, str]:
-    """Parse creds from either secretsgroup or settings, return tuple of username/password/secret."""
+def _parse_credentials(
+    secrets_group: Union[SecretsGroup, None], logger: NornirLogger = None
+) -> Tuple[str | None, str | None, str | None]:
+    """Parse creds from either secretsgroup or settings, returning (username, password, secret).
+
+    Returns ``secret=None`` when no enable secret is defined in the Secrets Group.
+    """
     username, password, secret = None, None, None
     if secrets_group:
         logger.info(f"Parsing credentials from Secrets Group: {secrets_group.name}")
@@ -311,7 +339,7 @@ def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirL
         except SecretsGroupAssociation.DoesNotExist:
             pass
         except Exception as e:  # pylint: disable=broad-exception-caught
-            logger.debug(f"Error processing credentials from secrets group {secrets_group.name}: {e}")
+            logger.warning(f"Error processing credentials from secrets group {secrets_group.name}: {e}")
         # Try to get the enable secret (TYPE_SECRET)
         try:
             secret = secrets_group.get_secret_value(
@@ -321,14 +349,10 @@ def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirL
         except SecretsGroupAssociation.DoesNotExist:
             pass
         except Exception as e:  # pylint: disable=broad-exception-caught
-            logger.debug(f"Error processing enable secret from secrets group {secrets_group.name}: {e}")
+            logger.warning(f"Error processing enable secret from secrets group {secrets_group.name}: {e}")
     else:
         username = settings.NAPALM_USERNAME
         password = settings.NAPALM_PASSWORD
-
-    # Fallback: use password as secret if not defined
-    if not secret:
-        secret = password
 
     missing_creds = []
     for cred_var in ["username", "password"]:

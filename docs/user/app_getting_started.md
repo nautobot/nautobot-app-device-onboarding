@@ -76,7 +76,13 @@ To use this feature, create a Secrets Group with the following three secrets:
 
 All three secrets must use the **Generic** access type.
 
-The Secret value is supplied to Netmiko as the enable password. Netmiko enters enable mode only when the device's selected Nautobot Platform `name` is listed in `netmiko_enable_mode_platforms`; an unlisted Platform does not attempt a Cisco-style enable command.
+The Secret value is supplied to Netmiko as the enable password. For `Sync Devices from Network`, the Netmiko `secret` is resolved in the following order:
+
+1. `Secret` (`TYPE_SECRET`) defined in the Nautobot Secrets Group.
+2. Any `secret` already configured in `nautobot_plugin_nornir` Netmiko `extras` (preserved when the Secrets Group does not define a `Secret`).
+3. Login `Password` fallback when neither the Secrets Group nor Netmiko `extras` sets a `secret`.
+
+Netmiko enters enable mode only when the device's selected Nautobot Platform `name` is listed in `netmiko_enable_mode_platforms`; an unlisted Platform does not attempt a Cisco-style enable command.
 
 The optional `netmiko_enable_mode_platforms` allow-list is disabled by default (`[]`). For example:
 

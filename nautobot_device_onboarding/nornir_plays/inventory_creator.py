@@ -47,10 +47,15 @@ def _set_inventory(
         platform_name = None
         platform, platform_guess_exc = guess_netmiko_device_type(host_ip, username, password, port)
 
-    # Merge secret with NETMIKO_EXTRAS
+    # Merge secret with NETMIKO_EXTRAS:
+    # 1. Explicit enable secret from Secrets Group
+    # 2. Existing secret configured in NETMIKO_EXTRAS
+    # 3. Fallback to login password when neither sets a secret
     extras = {**NETMIKO_EXTRAS}
     if secret:
         extras["secret"] = secret
+    elif not extras.get("secret") and password:
+        extras["secret"] = password
 
     host_data = {"nautobot_platform_name": platform_name} if platform_name else {}
     host = Host(
