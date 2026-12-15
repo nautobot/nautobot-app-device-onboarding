@@ -74,7 +74,19 @@ class TestJinjaFilters(unittest.TestCase):
 
     def test_cisco_interface_status_to_bool_linkup(self):
         """Take links or admin status and change to boolean."""
-        self.assertFalse(cisco_interface_status_to_bool("up"))
+        self.assertTrue(cisco_interface_status_to_bool("up"))
+
+    def test_cisco_interface_status_to_bool_nxos(self):
+        """NX-OS embeds the down reason in link_status; only admin down is disabled."""
+        subtests = {
+            "down (Administratively down)": False,
+            "down (Link not connected)": True,
+            "down (XCVR not inserted)": True,
+            "down (No operational members)": True,
+        }
+        for status, expected in subtests.items():
+            with self.subTest(status=status):
+                self.assertEqual(cisco_interface_status_to_bool(status), expected)
 
     def test_nxos_switchport_mode_to_nautobot_interface_mode(self):
         """Convert the switchport mode from the "show interface switchport" command output to a Nautobot interface mode."""
