@@ -811,5 +811,120 @@
             }
         },
         "sourceDetail": ""
+    },
+    "show lldp neighbors detail | json": {
+        "lldpNeighbors": {
+            "Ethernet1": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.0085.7a2f",
+                        "systemName": "veos-1.lab.local",
+                        "systemDescription": "Arista Networks EOS version 4.31.0F running on an Arista Networks vEOS-lab",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Ethernet1\"",
+                            "interfaceId_v2": "Ethernet1",
+                            "interfaceDescription": "to-veos-0"
+                        }
+                    }
+                ]
+            },
+            "Ethernet2": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00aa.bbcc",
+                        "systemName": "server01",
+                        "systemDescription": "Arista Networks EOS version 4.31.0F running on an Arista Networks vEOS-lab",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "macAddress",
+                            "interfaceId": "5254.00aa.bbcc",
+                            "interfaceId_v2": "5254.00aa.bbcc",
+                            "interfaceDescription": ""
+                        }
+                    }
+                ]
+            },
+            "Ethernet3": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.0012.3456",
+                        "systemName": "Core Switch 1",
+                        "systemDescription": "Arista Networks EOS version 4.31.0F running on an Arista Networks vEOS-lab",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Ethernet48\"",
+                            "interfaceId_v2": "Ethernet48",
+                            "interfaceDescription": "to-veos-0"
+                        }
+                    }
+                ]
+            },
+            "Ethernet4": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00dd.eeff",
+                        "systemDescription": "Arista Networks EOS version 4.31.0F running on an Arista Networks vEOS-lab",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Ethernet7\"",
+                            "interfaceId_v2": "Ethernet7",
+                            "interfaceDescription": ""
+                        }
+                    }
+                ]
+            },
+            "Management1": {
+                "lldpNeighborInfo": []
+            },
+            "Ethernet5": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00aa.0001",
+                        "systemName": "veos-2.lab.local",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Management1\"",
+                            "interfaceId_v2": "Management1"
+                        }
+                    },
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00aa.0001",
+                        "systemName": "veos-3.lab.local",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Management1\"",
+                            "interfaceId_v2": "Management1"
+                        }
+                    }
+                ]
+            },
+            "Ethernet6": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "5254.00aa.0002",
+                        "systemName": "veos-4.lab.local",
+                        "ttl": 120,
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"\"",
+                            "interfaceId_v2": ""
+                        }
+                    }
+                ]
+            }
+        }
     }
 }

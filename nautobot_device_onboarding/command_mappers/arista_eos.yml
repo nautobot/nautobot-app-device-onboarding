@@ -122,6 +122,32 @@ sync_network_data:
         jpath: '{admin_mode: switchports."{{ current_key }}".switchportInfo.mode, mode: switchports."{{ current_key }}".switchportInfo.mode, access_vlan: switchports."{{ current_key }}".switchportInfo.accessVlanId, trunking_vlans: switchports."{{ current_key }}".switchportInfo.trunkAllowedVlans, native_vlan: switchports."{{ current_key }}".switchportInfo.trunkingNativeVlanId}'  # yamllint disable-line rule:quoted-strings
         post_processor: "{{ obj | get_vlan_data(vlan_map, 'untagged') | tojson }}"
         iterable_type: "dict"
+  cables:
+    commands:
+      - command: "show lldp neighbors detail | json"
+        parser: "none"
+        jpath: "@"
+        # A port with more than one LLDP neighbor is on a shared segment (e.g. a
+        # management switch), so it has no single point-to-point cable to record.
+        post_processor: |
+          {% set results = [] %}
+          {% set lldp = obj.get('lldpNeighbors', {}) if obj is mapping else {} %}
+          {% for key, value in lldp.items() %}
+            {% set neighbors = value.get('lldpNeighborInfo', []) %}
+            {% if neighbors | length == 1 %}
+              {% set intf_info = neighbors[0].get('neighborInterfaceInfo', {}) %}
+              {% set system_name = neighbors[0].get('systemName', '') %}
+              {% set remote_interface = (intf_info.get('interfaceId') or '') | replace('"', '') %}
+              {% if intf_info.get('interfaceIdType') == 'interfaceName' and remote_interface and system_name %}
+                {% set _ = results.append({
+                  'local_interface': key,
+                  'remote_interface': remote_interface,
+                  'remote_device': system_name | remove_fqdn,
+                }) %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {{ results | tojson }}
   software_version:
     commands:
       - command: "show version"

@@ -1,0 +1,7 @@
+{
+  "hostname": "nyc-spine-01",
+  "serial": "0123456789ABCDEF0123456789ABCDEF",
+  "device_type": "cEOSLab",
+  "mgmt_interface": "Management0",
+  "mask_length": 24
+}

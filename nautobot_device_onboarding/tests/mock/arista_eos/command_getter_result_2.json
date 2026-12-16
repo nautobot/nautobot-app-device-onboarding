@@ -1,0 +1,1139 @@
+{
+    "show hostname": [
+        {
+            "hostname": "nyc-spine-01",
+            "fqdn": "nyc-spine-01.example.com"
+        }
+    ],
+    "show version": [
+        {
+            "model": "cEOSLab",
+            "hw_version": "",
+            "serial_number": "0123456789ABCDEF0123456789ABCDEF",
+            "sys_mac": "001c.7300.0001",
+            "image": "4.30.4M-34191138.4304M",
+            "total_memory": "65837584",
+            "free_memory": "12026892",
+            "uptime": "29 weeks, 3 days, 6 hours and 39 minutes"
+        }
+    ],
+    "show ip interface | json": {
+        "interfaces": {
+            "Ethernet2": {
+                "name": "Ethernet2",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "interfaceAddressBrief": {
+                    "ipAddr": {
+                        "address": "192.0.2.13",
+                        "maskLen": 30
+                    }
+                },
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "enabled": true,
+                "description": "Connection to leaf-01",
+                "interfaceAddress": {
+                    "primaryIp": {
+                        "address": "192.0.2.13",
+                        "maskLen": 30
+                    },
+                    "secondaryIps": {},
+                    "secondaryIpsOrderedList": [],
+                    "virtualIp": {
+                        "address": "0.0.0.0",
+                        "maskLen": 0
+                    },
+                    "virtualSecondaryIps": {},
+                    "virtualSecondaryIpsOrderedList": [],
+                    "broadcastAddress": "255.255.255.255",
+                    "dhcp": false
+                },
+                "proxyArp": false,
+                "proxyArpAllowDefault": false,
+                "localProxyArp": false,
+                "gratuitousArp": false,
+                "routedAddr": "aa:c1:ab:00:00:02",
+                "isVrrpBackup": false,
+                "vrf": "default",
+                "urpf": "disable",
+                "addresslessForwarding": "isInvalid",
+                "directedBroadcastEnabled": false,
+                "maxMssIngress": 0,
+                "maxMssEgress": 0
+            },
+            "Ethernet3": {
+                "name": "Ethernet3",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "interfaceAddressBrief": {
+                    "ipAddr": {
+                        "address": "192.0.2.17",
+                        "maskLen": 30
+                    }
+                },
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "enabled": true,
+                "description": "Connection to leaf-02",
+                "interfaceAddress": {
+                    "primaryIp": {
+                        "address": "192.0.2.17",
+                        "maskLen": 30
+                    },
+                    "secondaryIps": {},
+                    "secondaryIpsOrderedList": [],
+                    "virtualIp": {
+                        "address": "0.0.0.0",
+                        "maskLen": 0
+                    },
+                    "virtualSecondaryIps": {},
+                    "virtualSecondaryIpsOrderedList": [],
+                    "broadcastAddress": "255.255.255.255",
+                    "dhcp": false
+                },
+                "proxyArp": false,
+                "proxyArpAllowDefault": false,
+                "localProxyArp": false,
+                "gratuitousArp": false,
+                "routedAddr": "aa:c1:ab:00:00:03",
+                "isVrrpBackup": false,
+                "vrf": "default",
+                "urpf": "disable",
+                "addresslessForwarding": "isInvalid",
+                "directedBroadcastEnabled": false,
+                "maxMssIngress": 0,
+                "maxMssEgress": 0
+            },
+            "Ethernet4": {
+                "name": "Ethernet4",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "interfaceAddressBrief": {
+                    "ipAddr": {
+                        "address": "192.0.2.6",
+                        "maskLen": 30
+                    }
+                },
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "enabled": true,
+                "description": "Connection to rtr-01",
+                "interfaceAddress": {
+                    "primaryIp": {
+                        "address": "192.0.2.6",
+                        "maskLen": 30
+                    },
+                    "secondaryIps": {},
+                    "secondaryIpsOrderedList": [],
+                    "virtualIp": {
+                        "address": "0.0.0.0",
+                        "maskLen": 0
+                    },
+                    "virtualSecondaryIps": {},
+                    "virtualSecondaryIpsOrderedList": [],
+                    "broadcastAddress": "255.255.255.255",
+                    "dhcp": false
+                },
+                "proxyArp": false,
+                "proxyArpAllowDefault": false,
+                "localProxyArp": false,
+                "gratuitousArp": false,
+                "routedAddr": "aa:c1:ab:00:00:04",
+                "isVrrpBackup": false,
+                "vrf": "default",
+                "urpf": "disable",
+                "addresslessForwarding": "isInvalid",
+                "directedBroadcastEnabled": false,
+                "maxMssIngress": 0,
+                "maxMssEgress": 0
+            },
+            "Loopback0": {
+                "name": "Loopback0",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 65535,
+                "interfaceAddressBrief": {
+                    "ipAddr": {
+                        "address": "203.0.113.4",
+                        "maskLen": 32
+                    }
+                },
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "enabled": true,
+                "description": "Connection to loopback",
+                "interfaceAddress": {
+                    "primaryIp": {
+                        "address": "203.0.113.4",
+                        "maskLen": 32
+                    },
+                    "secondaryIps": {},
+                    "secondaryIpsOrderedList": [],
+                    "virtualIp": {
+                        "address": "0.0.0.0",
+                        "maskLen": 0
+                    },
+                    "virtualSecondaryIps": {},
+                    "virtualSecondaryIpsOrderedList": [],
+                    "broadcastAddress": "255.255.255.255",
+                    "dhcp": false
+                },
+                "proxyArp": false,
+                "proxyArpAllowDefault": false,
+                "localProxyArp": false,
+                "gratuitousArp": false,
+                "isVrrpBackup": false,
+                "vrf": "default",
+                "urpf": "disable",
+                "addresslessForwarding": "isInvalid",
+                "directedBroadcastEnabled": false,
+                "maxMssIngress": 0,
+                "maxMssEgress": 0
+            },
+            "Management0": {
+                "name": "Management0",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "interfaceAddressBrief": {
+                    "ipAddr": {
+                        "address": "198.51.100.1",
+                        "maskLen": 24
+                    }
+                },
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "enabled": true,
+                "description": "MANAGEMENT_DO_NOT_CHANGE",
+                "interfaceAddress": {
+                    "primaryIp": {
+                        "address": "198.51.100.1",
+                        "maskLen": 24
+                    },
+                    "secondaryIps": {},
+                    "secondaryIpsOrderedList": [],
+                    "virtualIp": {
+                        "address": "0.0.0.0",
+                        "maskLen": 0
+                    },
+                    "virtualSecondaryIps": {},
+                    "virtualSecondaryIpsOrderedList": [],
+                    "broadcastAddress": "255.255.255.255",
+                    "dhcp": false
+                },
+                "proxyArp": false,
+                "proxyArpAllowDefault": false,
+                "localProxyArp": false,
+                "gratuitousArp": false,
+                "routedAddr": "00:1c:73:00:00:05",
+                "isVrrpBackup": false,
+                "vrf": "default",
+                "urpf": "disable",
+                "addresslessForwarding": "isInvalid",
+                "directedBroadcastEnabled": false,
+                "maxMssIngress": 0,
+                "maxMssEgress": 0
+            }
+        }
+    },
+    "show interfaces | json": {
+        "interfaces": {
+            "Ethernet2": {
+                "name": "Ethernet2",
+                "forwardingModel": "routed",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "hardware": "ethernet",
+                "interfaceAddress": [
+                    {
+                        "primaryIp": {
+                            "address": "192.0.2.13",
+                            "maskLen": 30
+                        },
+                        "secondaryIps": {},
+                        "secondaryIpsOrderedList": [],
+                        "virtualIp": {
+                            "address": "0.0.0.0",
+                            "maskLen": 0
+                        },
+                        "virtualSecondaryIps": {},
+                        "virtualSecondaryIpsOrderedList": [],
+                        "broadcastAddress": "255.255.255.255",
+                        "dhcp": false
+                    }
+                ],
+                "physicalAddress": "aa:c1:ab:00:00:02",
+                "burnedInAddress": "aa:c1:ab:00:00:02",
+                "description": "Connection to leaf-01",
+                "bandwidth": 1000000000,
+                "mtu": 1500,
+                "l3MtuConfigured": false,
+                "l2Mru": 0,
+                "lastStatusChangeTimestamp": 1779465232.001503,
+                "interfaceStatistics": {
+                    "updateInterval": 300.0,
+                    "inBitsRate": 130.71813121767966,
+                    "inPktsRate": 0.13114709950634879,
+                    "outBitsRate": 7.654816264348465e-128,
+                    "outPktsRate": 1.2112051051184515e-130
+                },
+                "interfaceCounters": {
+                    "inOctets": 930347625,
+                    "inUcastPkts": 793,
+                    "inMulticastPkts": 7229125,
+                    "inBroadcastPkts": 38,
+                    "inDiscards": 0,
+                    "inTotalPkts": 7229956,
+                    "outOctets": 346506,
+                    "outUcastPkts": 0,
+                    "outMulticastPkts": 3943,
+                    "outBroadcastPkts": 19,
+                    "outDiscards": 0,
+                    "outTotalPkts": 3962,
+                    "linkStatusChanges": 2,
+                    "totalInErrors": 0,
+                    "inputErrorsDetail": {
+                        "runtFrames": 0,
+                        "giantFrames": 0,
+                        "fcsErrors": 0,
+                        "alignmentErrors": 0,
+                        "symbolErrors": 0,
+                        "rxPause": 0
+                    },
+                    "totalOutErrors": 0,
+                    "outputErrorsDetail": {
+                        "collisions": 0,
+                        "lateCollisions": 0,
+                        "deferredTransmissions": 0,
+                        "txPause": 0
+                    },
+                    "counterRefreshTime": 1797287477.4242861
+                },
+                "duplex": "duplexFull",
+                "autoNegotiate": "unknown",
+                "loopbackMode": "loopbackNone",
+                "lanes": 0
+            },
+            "Ethernet4": {
+                "name": "Ethernet4",
+                "forwardingModel": "routed",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "hardware": "ethernet",
+                "interfaceAddress": [
+                    {
+                        "primaryIp": {
+                            "address": "192.0.2.6",
+                            "maskLen": 30
+                        },
+                        "secondaryIps": {},
+                        "secondaryIpsOrderedList": [],
+                        "virtualIp": {
+                            "address": "0.0.0.0",
+                            "maskLen": 0
+                        },
+                        "virtualSecondaryIps": {},
+                        "virtualSecondaryIpsOrderedList": [],
+                        "broadcastAddress": "255.255.255.255",
+                        "dhcp": false
+                    }
+                ],
+                "physicalAddress": "aa:c1:ab:00:00:04",
+                "burnedInAddress": "aa:c1:ab:00:00:04",
+                "description": "Connection to rtr-01",
+                "bandwidth": 1000000000,
+                "mtu": 1500,
+                "l3MtuConfigured": false,
+                "l2Mru": 0,
+                "lastStatusChangeTimestamp": 1779465232.0011408,
+                "interfaceStatistics": {
+                    "updateInterval": 300.0,
+                    "inBitsRate": 182.32616021865707,
+                    "inPktsRate": 0.15170997910386239,
+                    "outBitsRate": 2.131720939852939e-127,
+                    "outPktsRate": 3.0280126986547023e-130
+                },
+                "interfaceCounters": {
+                    "inOctets": 258184973,
+                    "inUcastPkts": 415,
+                    "inMulticastPkts": 1283882,
+                    "inBroadcastPkts": 4343,
+                    "inDiscards": 0,
+                    "inTotalPkts": 1288640,
+                    "outOctets": 476302,
+                    "outUcastPkts": 0,
+                    "outMulticastPkts": 5591,
+                    "outBroadcastPkts": 14,
+                    "outDiscards": 0,
+                    "outTotalPkts": 5605,
+                    "linkStatusChanges": 2,
+                    "totalInErrors": 0,
+                    "inputErrorsDetail": {
+                        "runtFrames": 0,
+                        "giantFrames": 0,
+                        "fcsErrors": 0,
+                        "alignmentErrors": 0,
+                        "symbolErrors": 0,
+                        "rxPause": 0
+                    },
+                    "totalOutErrors": 0,
+                    "outputErrorsDetail": {
+                        "collisions": 0,
+                        "lateCollisions": 0,
+                        "deferredTransmissions": 0,
+                        "txPause": 0
+                    },
+                    "counterRefreshTime": 1797287477.425369
+                },
+                "duplex": "duplexFull",
+                "autoNegotiate": "unknown",
+                "loopbackMode": "loopbackNone",
+                "lanes": 0
+            },
+            "Ethernet3": {
+                "name": "Ethernet3",
+                "forwardingModel": "routed",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "hardware": "ethernet",
+                "interfaceAddress": [
+                    {
+                        "primaryIp": {
+                            "address": "192.0.2.17",
+                            "maskLen": 30
+                        },
+                        "secondaryIps": {},
+                        "secondaryIpsOrderedList": [],
+                        "virtualIp": {
+                            "address": "0.0.0.0",
+                            "maskLen": 0
+                        },
+                        "virtualSecondaryIps": {},
+                        "virtualSecondaryIpsOrderedList": [],
+                        "broadcastAddress": "255.255.255.255",
+                        "dhcp": false
+                    }
+                ],
+                "physicalAddress": "aa:c1:ab:00:00:03",
+                "burnedInAddress": "aa:c1:ab:00:00:03",
+                "description": "Connection to leaf-02",
+                "bandwidth": 1000000000,
+                "mtu": 1500,
+                "l3MtuConfigured": false,
+                "l2Mru": 0,
+                "lastStatusChangeTimestamp": 1779465232.000717,
+                "interfaceStatistics": {
+                    "updateInterval": 300.0,
+                    "inBitsRate": 131.53649439548423,
+                    "inPktsRate": 0.13232997644028907,
+                    "outBitsRate": 2.9016009461503974e-127,
+                    "outPktsRate": 4.242611638774093e-130
+                },
+                "interfaceCounters": {
+                    "inOctets": 184480994,
+                    "inUcastPkts": 797,
+                    "inMulticastPkts": 1165559,
+                    "inBroadcastPkts": 19,
+                    "inDiscards": 0,
+                    "inTotalPkts": 1166375,
+                    "outOctets": 474786,
+                    "outUcastPkts": 0,
+                    "outMulticastPkts": 5253,
+                    "outBroadcastPkts": 36,
+                    "outDiscards": 0,
+                    "outTotalPkts": 5289,
+                    "linkStatusChanges": 2,
+                    "totalInErrors": 0,
+                    "inputErrorsDetail": {
+                        "runtFrames": 0,
+                        "giantFrames": 0,
+                        "fcsErrors": 0,
+                        "alignmentErrors": 0,
+                        "symbolErrors": 0,
+                        "rxPause": 0
+                    },
+                    "totalOutErrors": 0,
+                    "outputErrorsDetail": {
+                        "collisions": 0,
+                        "lateCollisions": 0,
+                        "deferredTransmissions": 0,
+                        "txPause": 0
+                    },
+                    "counterRefreshTime": 1797287477.426376
+                },
+                "duplex": "duplexFull",
+                "autoNegotiate": "unknown",
+                "loopbackMode": "loopbackNone",
+                "lanes": 0
+            },
+            "Management0": {
+                "name": "Management0",
+                "forwardingModel": "routed",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "hardware": "ethernet",
+                "interfaceAddress": [
+                    {
+                        "primaryIp": {
+                            "address": "198.51.100.1",
+                            "maskLen": 24
+                        },
+                        "secondaryIps": {},
+                        "secondaryIpsOrderedList": [],
+                        "virtualIp": {
+                            "address": "0.0.0.0",
+                            "maskLen": 0
+                        },
+                        "virtualSecondaryIps": {},
+                        "virtualSecondaryIpsOrderedList": [],
+                        "broadcastAddress": "255.255.255.255",
+                        "dhcp": false
+                    }
+                ],
+                "physicalAddress": "00:1c:73:00:00:05",
+                "burnedInAddress": "00:1c:73:00:00:05",
+                "description": "MANAGEMENT_DO_NOT_CHANGE",
+                "bandwidth": 1000000000,
+                "mtu": 1500,
+                "l3MtuConfigured": false,
+                "l2Mru": 0,
+                "lastStatusChangeTimestamp": 1779465226.9857926,
+                "interfaceStatistics": {
+                    "updateInterval": 300.0,
+                    "inBitsRate": 1943.4678539588326,
+                    "inPktsRate": 3.0379691976949035,
+                    "outBitsRate": 3917.957584206559,
+                    "outPktsRate": 3.0822295960724615
+                },
+                "interfaceCounters": {
+                    "inOctets": 411050114,
+                    "inUcastPkts": 1924165,
+                    "inMulticastPkts": 0,
+                    "inBroadcastPkts": 0,
+                    "inDiscards": 0,
+                    "inTotalPkts": 1924165,
+                    "outOctets": 150173517,
+                    "outUcastPkts": 730147,
+                    "outMulticastPkts": 0,
+                    "outBroadcastPkts": 0,
+                    "outDiscards": 0,
+                    "outTotalPkts": 730147,
+                    "linkStatusChanges": 3,
+                    "totalInErrors": 0,
+                    "inputErrorsDetail": {
+                        "runtFrames": 0,
+                        "giantFrames": 0,
+                        "fcsErrors": 0,
+                        "alignmentErrors": 0,
+                        "symbolErrors": 0,
+                        "rxPause": 0
+                    },
+                    "totalOutErrors": 0,
+                    "outputErrorsDetail": {
+                        "collisions": 0,
+                        "lateCollisions": 0,
+                        "deferredTransmissions": 0,
+                        "txPause": 0
+                    },
+                    "counterRefreshTime": 1797287477.427382
+                },
+                "duplex": "duplexFull",
+                "autoNegotiate": "success",
+                "loopbackMode": "loopbackNone",
+                "lanes": 0
+            },
+            "Loopback0": {
+                "name": "Loopback0",
+                "forwardingModel": "routed",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "hardware": "loopback",
+                "interfaceAddress": [
+                    {
+                        "primaryIp": {
+                            "address": "203.0.113.4",
+                            "maskLen": 32
+                        },
+                        "secondaryIps": {},
+                        "secondaryIpsOrderedList": [],
+                        "virtualIp": {
+                            "address": "0.0.0.0",
+                            "maskLen": 0
+                        },
+                        "virtualSecondaryIps": {},
+                        "virtualSecondaryIpsOrderedList": [],
+                        "broadcastAddress": "255.255.255.255",
+                        "dhcp": false
+                    }
+                ],
+                "description": "Connection to loopback",
+                "bandwidth": 0,
+                "mtu": 65535,
+                "l3MtuConfigured": false,
+                "l2Mru": 0,
+                "lastStatusChangeTimestamp": 1797199239.2718487
+            }
+        }
+    },
+    "show ip interface brief | json": {
+        "interfaces": {
+            "Ethernet2": {
+                "name": "Ethernet2",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "interfaceAddress": {
+                    "ipAddr": {
+                        "address": "192.0.2.13",
+                        "maskLen": 30
+                    }
+                },
+                "nonRoutableClassEIntf": false
+            },
+            "Ethernet3": {
+                "name": "Ethernet3",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "interfaceAddress": {
+                    "ipAddr": {
+                        "address": "192.0.2.17",
+                        "maskLen": 30
+                    }
+                },
+                "nonRoutableClassEIntf": false
+            },
+            "Ethernet4": {
+                "name": "Ethernet4",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "interfaceAddress": {
+                    "ipAddr": {
+                        "address": "192.0.2.6",
+                        "maskLen": 30
+                    }
+                },
+                "nonRoutableClassEIntf": false
+            },
+            "Loopback0": {
+                "name": "Loopback0",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 65535,
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "interfaceAddress": {
+                    "ipAddr": {
+                        "address": "203.0.113.4",
+                        "maskLen": 32
+                    }
+                },
+                "nonRoutableClassEIntf": false
+            },
+            "Management0": {
+                "name": "Management0",
+                "lineProtocolStatus": "up",
+                "interfaceStatus": "connected",
+                "mtu": 1500,
+                "ipv4Routable240": false,
+                "ipv4Routable0": false,
+                "interfaceAddress": {
+                    "ipAddr": {
+                        "address": "198.51.100.1",
+                        "maskLen": 24
+                    }
+                },
+                "nonRoutableClassEIntf": false
+            }
+        }
+    },
+    "show interfaces switchport | json": {
+        "switchports": {}
+    },
+    "show vlan configured-ports | json": {
+        "vlans": {
+            "1": {
+                "name": "default",
+                "dynamic": false,
+                "status": "active",
+                "interfaces": {
+                    "Ethernet1": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet5": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet6": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet7": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet8": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet9": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet10": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet11": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet12": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet13": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet14": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet15": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet16": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet17": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet18": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet19": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet20": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet21": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet22": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet23": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet24": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet25": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet26": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet27": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet28": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet29": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet30": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet31": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet32": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet33": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet34": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet35": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet36": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet37": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet38": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet39": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet40": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet41": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet42": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet43": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet44": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet45": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet46": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet47": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    },
+                    "Ethernet48": {
+                        "privatePromoted": false,
+                        "blocked": null
+                    }
+                }
+            }
+        },
+        "sourceDetail": ""
+    },
+    "show lldp neighbors detail | json": {
+        "lldpNeighbors": {
+            "Ethernet2": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "001c.7300.0006",
+                        "systemName": "nyc-leaf-01.example.com",
+                        "systemDescription": "Arista Networks EOS version 4.30.4M-34191138.4304M (engineering build) running on an Arista cEOSLab",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287537.1480901,
+                        "neighborDiscoveryTime": 1779465233.0457056,
+                        "lastChangeTime": 1797199241.080222,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.6",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 5000000,
+                                "oidString": ""
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Ethernet2\"",
+                            "interfaceId_v2": "Ethernet2",
+                            "interfaceDescription": "Connection to spine-01",
+                            "linkAggregation8023Status": "capableAndDisabled",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 9236,
+                            "portVlanId": 0,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegAdvertisedCapabilities": [],
+                            "unknownTlvs": []
+                        }
+                    }
+                ]
+            },
+            "Ethernet3": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "001c.7300.0007",
+                        "systemName": "nyc-leaf-02.example.com",
+                        "systemDescription": "Arista Networks EOS version 4.30.4M-34191138.4304M (engineering build) running on an Arista cEOSLab",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287537.1927683,
+                        "neighborDiscoveryTime": 1779465233.1494906,
+                        "lastChangeTime": 1797199241.3044782,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.7",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 5000000,
+                                "oidString": ""
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Ethernet2\"",
+                            "interfaceId_v2": "Ethernet2",
+                            "interfaceDescription": "Connection to spine-01",
+                            "linkAggregation8023Status": "capableAndDisabled",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 9236,
+                            "portVlanId": 0,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegAdvertisedCapabilities": [],
+                            "unknownTlvs": []
+                        }
+                    }
+                ]
+            },
+            "Ethernet4": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "2c6b.f500.0008",
+                        "systemName": "nyc-rtr-01",
+                        "systemDescription": "Juniper Networks, Inc. vmx internet router, kernel JUNOS 18.2R1.9, Build date: 2018-06-28 04:39:05 UTC Copyright (c) 1996-2018 Juniper Networks, Inc.",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287526.9235666,
+                        "neighborDiscoveryTime": 1779465476.424204,
+                        "lastChangeTime": 1797199243.0178604,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.15",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 1,
+                                "oidString": "0.1.3.6.1.2.1.31.1.1.1.1.1"
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"ge-0/0/3\"",
+                            "interfaceId_v2": "ge-0/0/3",
+                            "interfaceDescription": "Connection to spine-01",
+                            "linkAggregation8023Status": "capableAndDisabled",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 1514,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [
+                                {
+                                    "ouiStr": "00-90-69",
+                                    "subType": 1,
+                                    "tlvLines": [
+                                        "56 4d 36 41 31 30 37 43 43 34 32 42"
+                                    ]
+                                }
+                            ],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegCapability": "notCapable",
+                            "autoNegAdvertisedCapabilities": [
+                                "10BASE-T (half-duplex)",
+                                "10BASE-T (full-duplex)",
+                                "100BASE-TX (half-duplex)",
+                                "100BASE-TX (full-duplex)",
+                                "1000BASE-X (half-duplex)",
+                                "1000BASE-X (full-duplex)",
+                                "1000BASE-T (full-duplex)"
+                            ],
+                            "operMauType": "Unknown",
+                            "unknownTlvs": []
+                        }
+                    }
+                ]
+            },
+            "Management0": {
+                "lldpNeighborInfo": [
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "001c.7300.0007",
+                        "systemName": "nyc-leaf-02.example.com",
+                        "systemDescription": "Arista Networks EOS version 4.30.4M-34191138.4304M (engineering build) running on an Arista cEOSLab",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287537.192905,
+                        "neighborDiscoveryTime": 1779465228.281686,
+                        "lastChangeTime": 1797199241.3083935,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.7",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 5000000,
+                                "oidString": ""
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Management0\"",
+                            "interfaceId_v2": "Management0",
+                            "interfaceDescription": "MANAGEMENT_DO_NOT_CHANGE",
+                            "linkAggregation8023Status": "notCapable",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 9232,
+                            "portVlanId": 0,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegAdvertisedCapabilities": [],
+                            "unknownTlvs": []
+                        }
+                    },
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "001c.7300.0006",
+                        "systemName": "nyc-leaf-01.example.com",
+                        "systemDescription": "Arista Networks EOS version 4.30.4M-34191138.4304M (engineering build) running on an Arista cEOSLab",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287537.148163,
+                        "neighborDiscoveryTime": 1779465228.4189742,
+                        "lastChangeTime": 1797199241.0885339,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.6",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 5000000,
+                                "oidString": ""
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Management0\"",
+                            "interfaceId_v2": "Management0",
+                            "interfaceDescription": "MANAGEMENT_DO_NOT_CHANGE",
+                            "linkAggregation8023Status": "notCapable",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 9232,
+                            "portVlanId": 0,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegAdvertisedCapabilities": [],
+                            "unknownTlvs": []
+                        }
+                    },
+                    {
+                        "chassisIdType": "macAddress",
+                        "chassisId": "001c.7300.0009",
+                        "systemName": "nyc-spine-02.example.com",
+                        "systemDescription": "Arista Networks EOS version 4.30.4M-34191138.4304M (engineering build) running on an Arista cEOSLab",
+                        "systemCapabilities": {
+                            "bridge": true,
+                            "router": true
+                        },
+                        "lastContactTime": 1797287538.2099316,
+                        "neighborDiscoveryTime": 1779465230.3322582,
+                        "lastChangeTime": 1797199241.431447,
+                        "ttl": 120,
+                        "managementAddresses": [
+                            {
+                                "addressType": "ipv4",
+                                "address": "203.0.113.5",
+                                "interfaceNumType": "ifIndex",
+                                "interfaceNum": 5000000,
+                                "oidString": ""
+                            }
+                        ],
+                        "neighborInterfaceInfo": {
+                            "interfaceIdType": "interfaceName",
+                            "interfaceId": "\"Management0\"",
+                            "interfaceId_v2": "Management0",
+                            "interfaceDescription": "MANAGEMENT_DO_NOT_CHANGE",
+                            "linkAggregation8023Status": "notCapable",
+                            "linkAggregation8023InterfaceId": 0,
+                            "maxFrameSize": 9232,
+                            "portVlanId": 0,
+                            "vlanNames": {},
+                            "unknownOrgDefinedTlvs": [],
+                            "ztpBootVlan": 0,
+                            "portAndProtocolVlanSupported": {},
+                            "portAndProtocolVlanEnabled": {},
+                            "protocolIdentityInfo": [],
+                            "autoNegAdvertisedCapabilities": [],
+                            "unknownTlvs": []
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
