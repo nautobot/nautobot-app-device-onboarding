@@ -118,6 +118,42 @@ def _get_commands_to_run(yaml_parsed_info, sync_vlans, sync_vrfs, sync_cables, s
     return deduplicate_command_list(all_commands)
 
 
+def _get_nautobot_platform_name(task: Task) -> str | None:
+    """Return the Nautobot Platform name associated with a task host."""
+    platform_name = task.host.data.get("nautobot_platform_name")
+    if platform_name is not None:
+        return platform_name
+    return getattr(getattr(task.host.data.get("obj"), "platform", None), "name", None)
+
+
+def _platform_requires_enable_mode(platform_name: str | None) -> bool:
+    """Return whether Netmiko enable mode is configured for a Nautobot Platform name."""
+    enabled_platforms = settings.PLUGINS_CONFIG["nautobot_device_onboarding"].get("netmiko_enable_mode_platforms") or []
+    if isinstance(enabled_platforms, str):
+        enabled_platforms = [enabled_platforms]
+    return platform_name is not None and platform_name in enabled_platforms
+
+
+def _get_early_subtask_failure_result(task: Task, subtask_exc: Exception, enable_mode: bool) -> Result | None:
+    """Return a failed Result for terminal Netmiko subtask exceptions, or None to continue."""
+    exc_name = type(subtask_exc).__name__
+    if exc_name == "NetmikoAuthenticationException":
+        return Result(host=task.host, result=f"{task.host.name} failed authentication.", failed=True)
+    if exc_name == "NetmikoTimeoutException":
+        return Result(host=task.host, result=f"{task.host.name} SSH Timeout Occured.", failed=True)
+    if (
+        enable_mode
+        and isinstance(subtask_exc, ValueError)
+        and "failed to enter enable mode" in str(subtask_exc).lower()
+    ):
+        return Result(
+            host=task.host,
+            result=f"{task.host.name} failed to enter enable mode. Verify the enable secret.",
+            failed=True,
+        )
+    return None
+
+
 @close_threaded_db_connections
 def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_getter_job: str, logger, nautobot_job):
     """Run commands specified in PLATFORM_COMMAND_MAP."""
@@ -125,6 +161,14 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
         return Result(host=task.host, result=f"{task.host.name} has no platform set.", failed=True)
     if task.host.platform not in get_all_network_driver_mappings().keys() or not "cisco_wlc_ssh":
         return Result(host=task.host, result=f"{task.host.name} has a unsupported platform set.", failed=True)
+    platform_name = _get_nautobot_platform_name(task)
+    enable_mode = _platform_requires_enable_mode(platform_name)
+    if enable_mode:
+        logger.info(f"{task.host.name}: Nautobot Platform '{platform_name}' enable mode: enabled")
+    elif platform_name is not None:
+        logger.debug(f"{task.host.name}: Nautobot Platform '{platform_name}' enable mode: disabled")
+    else:
+        logger.debug(f"{task.host.name}: Nautobot Platform unavailable; enable mode: disabled")
     if not command_getter_yaml_data[task.host.platform].get(command_getter_job):
         return Result(
             host=task.host, result=f"{task.host.name} has missing definitions in command_mapper YAML file.", failed=True
@@ -160,6 +204,7 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
                 name=command["command"],
                 command_string=command["command"],
                 read_timeout=60,
+                enable=enable_mode,
                 **send_command_kwargs,
             )
             if nautobot_job.debug:
@@ -262,10 +307,9 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
                 raise
             # These exceptions indicate that the device is unreachable or the credentials are incorrect.
             # We should fail the task early to avoid trying all commands on a device that is unreachable.
-            if type(task.results[result_idx].exception).__name__ == "NetmikoAuthenticationException":
-                return Result(host=task.host, result=f"{task.host.name} failed authentication.", failed=True)
-            if type(task.results[result_idx].exception).__name__ == "NetmikoTimeoutException":
-                return Result(host=task.host, result=f"{task.host.name} SSH Timeout Occured.", failed=True)
+            early_failure = _get_early_subtask_failure_result(task, task.results[result_idx].exception, enable_mode)
+            if early_failure is not None:
+                return early_failure
             # We don't want to fail the entire subtask if SubTaskError is hit, set result to empty list and failed to False
             # Handle this type or result latter in the ETL process.
             task.results[result_idx].result = []
@@ -273,9 +317,14 @@ def netmiko_send_commands(task: Task, command_getter_yaml_data: Dict, command_ge
 
 
 @lru_cache(maxsize=None)
-def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirLogger = None) -> Tuple[str, str]:
-    """Parse creds from either secretsgroup or settings, return tuple of username/password."""
-    username, password = None, None
+def _parse_credentials(
+    secrets_group: Union[SecretsGroup, None], logger: NornirLogger = None
+) -> Tuple[str | None, str | None, str | None]:
+    """Parse creds from either secretsgroup or settings, returning (username, password, secret).
+
+    Returns ``secret=None`` when no enable secret is defined in the Secrets Group.
+    """
+    username, password, secret = None, None, None
     if secrets_group:
         logger.info(f"Parsing credentials from Secrets Group: {secrets_group.name}")
         try:
@@ -290,7 +339,17 @@ def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirL
         except SecretsGroupAssociation.DoesNotExist:
             pass
         except Exception as e:  # pylint: disable=broad-exception-caught
-            logger.debug(f"Error processing credentials from secrets group {secrets_group.name}: {e}")
+            logger.warning(f"Error processing credentials from secrets group {secrets_group.name}: {e}")
+        # Try to get the enable secret (TYPE_SECRET)
+        try:
+            secret = secrets_group.get_secret_value(
+                access_type=SecretsGroupAccessTypeChoices.TYPE_GENERIC,
+                secret_type=SecretsGroupSecretTypeChoices.TYPE_SECRET,
+            )
+        except SecretsGroupAssociation.DoesNotExist:
+            pass
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logger.warning(f"Error processing enable secret from secrets group {secrets_group.name}: {e}")
     else:
         username = settings.NAPALM_USERNAME
         password = settings.NAPALM_PASSWORD
@@ -301,7 +360,7 @@ def _parse_credentials(secrets_group: Union[SecretsGroup, None], logger: NornirL
             missing_creds.append(cred_var)
     if missing_creds:
         logger.debug(f"Missing credentials for {missing_creds}")
-    return (username, password)
+    return (username, password, secret)
 
 
 def sync_devices_command_getter(job, log_level):
@@ -328,7 +387,7 @@ def sync_devices_command_getter(job, log_level):
                 secrets_group = values["secrets_group"]
                 if secrets_group:
                     # The _parse_credentials function is cached. This prevents unnecessary repeat calls to secrets providers.
-                    username, password = _parse_credentials(secrets_group, logger=logger)
+                    username, password, secret = _parse_credentials(secrets_group, logger=logger)
                     if not username or not password:
                         logger.error(f"Unable to onboard {values['original_ip_address']}, failed to parse credentials")
                     single_host_inventory_constructed, exc_info = _set_inventory(
@@ -337,6 +396,7 @@ def sync_devices_command_getter(job, log_level):
                         port=values["port"],
                         username=username,
                         password=password,
+                        secret=secret,
                     )
                     if exc_info:
                         logger.error(
