@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from nautobot.dcim.constants import NONCONNECTABLE_IFACE_TYPES
 from nautobot.dcim.models import Device, Interface, SoftwareVersion
 from nautobot.ipam.models import VLAN, VRF, IPAddress
 from nautobot_ssot.contrib import NautobotAdapter
@@ -1008,6 +1009,23 @@ class SyncNetworkDataNetworkAdapter(diffsync.Adapter):
                         )
                         continue
 
+    def _get_interface_type(self, device_name, interface_names):
+        """Return the type of a device's interface, or `None` if it is unknown.
+
+        The data returned by this sync wins over Nautobot, since the interface may be created or retyped by it.
+        `interface_names` lists the spellings to try, e.g. as reported and in canonical form.
+        """
+        interfaces = self.job.command_getter_result.get(device_name, {}).get("interfaces")
+        if isinstance(interfaces, dict):
+            for name in interface_names:
+                if name in interfaces:
+                    return interfaces[name].get("type")
+        return (
+            Interface.objects.filter(device__name=device_name, name__in=interface_names)
+            .values_list("type", flat=True)
+            .first()
+        )
+
     def load_cables(self):  # pylint: disable=inconsistent-return-statements
         """Load cables into the Diffsync store."""
         for hostname, device_data in self.job.command_getter_result.items():
@@ -1060,6 +1078,23 @@ class SyncNetworkDataNetworkAdapter(diffsync.Adapter):
 
                     if self.job.debug:
                         self.job.logger.debug(f"Neighbor Data: {neighbor_data}")
+
+                    # Neighbors can be announced from SVIs, bridges or LAGs, which Nautobot refuses to cable.
+                    local_type = self._get_interface_type(hostname, (neighbor_data["local_interface"], local_interface))
+                    remote_type = self._get_interface_type(
+                        remote_device, (neighbor_data["remote_interface"], remote_interface)
+                    )
+                    if local_type in NONCONNECTABLE_IFACE_TYPES or remote_type in NONCONNECTABLE_IFACE_TYPES:
+                        self.job.logger.warning(
+                            "Skipping Cable: %s %s (%s) -> %s %s (%s). Virtual and wireless interfaces cannot be cabled.",
+                            hostname,
+                            local_interface,
+                            local_type,
+                            remote_device,
+                            remote_interface,
+                            remote_type,
+                        )
+                        continue
 
                     # always put the alphabetically first device as termination a
                     if hostname < remote_device:

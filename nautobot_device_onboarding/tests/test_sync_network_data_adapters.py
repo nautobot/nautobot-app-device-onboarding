@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import Q
 from nautobot.apps.testing import TransactionTestCase
+from nautobot.dcim.choices import InterfaceTypeChoices
 from nautobot.dcim.models import Cable, Device, Interface, SoftwareVersion
 from nautobot.extras.models import JobResult
 from nautobot.ipam.models import VLAN, VRF, IPAddress
@@ -301,6 +302,33 @@ class SyncNetworkDataNetworkAdapterTestCase(TransactionTestCase):
                 self.assertEqual(termination_a_interface, diffsync_obj.termination_a__name)
                 self.assertEqual(termination_b_device, diffsync_obj.termination_b__device__name)
                 self.assertEqual(termination_b_interface, diffsync_obj.termination_b__name)
+
+    def test_load_cables_skips_non_connectable_interfaces(self):
+        # demo-cisco-2 Po1 is a LAG in this sync's data, demo-cisco-3 is not synced and Vlan10 is virtual in Nautobot.
+        Interface.objects.create(
+            device=self.testing_objects["device_3"],
+            name="Vlan10",
+            status=self.testing_objects["status"],
+            type=InterfaceTypeChoices.TYPE_VIRTUAL,
+        )
+        for remote_device, remote_interface in (("demo-cisco-2", "Po1"), ("demo-cisco-3", "Vlan10")):
+            with self.subTest(remote_device=remote_device, remote_interface=remote_interface):
+                self.job.command_getter_result = copy.deepcopy(sync_network_data_fixture.sync_network_mock_data_valid)
+                self.job.command_getter_result["demo-cisco-1"]["cables"] = [
+                    {
+                        "remote_device": remote_device,
+                        "local_interface": "GigabitEthernet4",
+                        "remote_interface": remote_interface,
+                    }
+                ]
+                self.job.command_getter_result["demo-cisco-2"]["cables"] = []
+                adapter = SyncNetworkDataNetworkAdapter(job=self.job, sync=None)
+
+                with self.assertLogs(self.job.logger, level="WARNING") as logs:
+                    adapter.load_cables()
+
+                self.assertEqual([], adapter.get_all("cable"))
+                self.assertIn(f"-> {remote_device} ", logs.output[0])
 
     def test_load_software_versions(self):
         """Test loading software version data returned from command getter into the diffsync store."""

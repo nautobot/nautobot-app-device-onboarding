@@ -29,6 +29,24 @@ class TestGetCommandsToRun(unittest.TestCase):
         with open(f"{MOCK_DIR}/command_mappers/mock_cisco_ios.yml", "r", encoding="utf-8") as mock_file_data:
             self.expected_data = yaml.safe_load(mock_file_data)
 
+    def test_vrf_map_pre_processor_runs_only_when_syncing_vrfs(self):
+        with open(
+            os.path.join("nautobot_device_onboarding", "command_mappers", "mikrotik_routeros.yml"),
+            "r",
+            encoding="utf-8",
+        ) as mapper_file:
+            command_mapper = yaml.safe_load(mapper_file)["sync_network_data"]
+        for sync_vrfs in (False, True):
+            with self.subTest(sync_vrfs=sync_vrfs):
+                commands = _get_commands_to_run(
+                    command_mapper,
+                    sync_vlans=False,
+                    sync_vrfs=sync_vrfs,
+                    sync_cables=False,
+                    sync_software_version=False,
+                )
+                self.assertEqual(sync_vrfs, "ip route vrf print" in [command["command"] for command in commands])
+
     def test_deduplicate_command_list_sync_devices(self):
         """Test dedup on sync_devices ssot job."""
         get_commands_to_run = _get_commands_to_run(
