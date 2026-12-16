@@ -6,7 +6,7 @@
             "description": "",
             "ip_addresses": [{"ip_address": "", "prefix_length": ""}],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "0010.0702.0efb",
             "mtu": "1514",
             "type": "other",

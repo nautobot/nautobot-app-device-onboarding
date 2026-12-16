@@ -41,7 +41,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99f6",
             "mtu": "1500",
             "type": "1000base-t"
@@ -51,7 +51,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99f7",
             "mtu": "1500",
             "type": "1000base-t"
@@ -61,7 +61,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99f8",
             "mtu": "1500",
             "type": "1000base-t"
@@ -71,7 +71,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99f9",
             "mtu": "1500",
             "type": "1000base-t"
@@ -81,7 +81,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99fa",
             "mtu": "1500",
             "type": "1000base-t"
@@ -91,7 +91,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99fb",
             "mtu": "1500",
             "type": "1000base-t"
@@ -101,7 +101,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99fc",
             "mtu": "1500",
             "type": "1000base-t"
@@ -111,7 +111,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99fd",
             "mtu": "1500",
             "type": "1000base-t"
@@ -121,7 +121,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99fe",
             "mtu": "1500",
             "type": "1000base-t"
@@ -156,7 +156,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99ff",
             "mtu": "1500",
             "type": "1000base-t"
@@ -166,7 +166,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a00",
             "mtu": "1500",
             "type": "1000base-t"
@@ -176,7 +176,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a01",
             "mtu": "1500",
             "type": "1000base-t"
@@ -186,7 +186,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a02",
             "mtu": "1500",
             "type": "1000base-t"
@@ -206,7 +206,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a04",
             "mtu": "1500",
             "type": "1000base-t"
@@ -216,7 +216,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a05",
             "mtu": "1500",
             "type": "1000base-t"
@@ -226,7 +226,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a06",
             "mtu": "1500",
             "type": "1000base-t"
@@ -271,7 +271,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "port-channel3",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99ee",
             "mtu": "1500",
             "type": "1000base-t"
@@ -381,7 +381,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99ef",
             "mtu": "9216",
             "type": "1000base-t"
@@ -481,7 +481,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a1c",
             "mtu": "1500",
             "type": "other"
@@ -491,7 +491,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.99f0",
             "mtu": "1500",
             "type": "1000base-t"
@@ -501,7 +501,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a1d",
             "mtu": "1500",
             "type": "other"
@@ -511,7 +511,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a1e",
             "mtu": "1500",
             "type": "other"
@@ -521,7 +521,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a1f",
             "mtu": "1500",
             "type": "other"
@@ -531,7 +531,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "port-channel53",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a20",
             "mtu": "9216",
             "type": "other"
@@ -541,7 +541,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "286f.7f7e.9a21",
             "mtu": "1500",
             "type": "other"
@@ -1106,7 +1106,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "0000.0000.0000",
             "mtu": "1500",
             "type": "lag"
@@ -1191,7 +1191,7 @@
             "description": "a description",
             "ip_addresses": [],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "0000.0000.0000",
             "mtu": "9216",
             "type": "lag"

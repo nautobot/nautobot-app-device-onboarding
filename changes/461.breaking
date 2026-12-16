@@ -1,0 +1,1 @@
+Fixed Cisco IOS, IOS-XE, NX-OS, and IOS-XR interfaces that are down but not administratively shut being synced as not enabled; the first `Sync Network Data From Network` job run after upgrading will set these interfaces to enabled.

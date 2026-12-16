@@ -129,7 +129,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d50",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -149,7 +149,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d51",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -169,7 +169,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d52",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -189,7 +189,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d53",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -209,7 +209,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d54",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -229,7 +229,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d55",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -249,7 +249,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d56",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -269,7 +269,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "ac3a.6789.5d57",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -306,7 +306,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -323,7 +323,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -340,7 +340,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -357,7 +357,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -374,7 +374,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -391,7 +391,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -408,7 +408,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -442,7 +442,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -459,7 +459,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -476,7 +476,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -493,7 +493,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -510,7 +510,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -527,7 +527,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -544,7 +544,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -561,7 +561,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -578,7 +578,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -595,7 +595,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -612,7 +612,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -629,7 +629,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -646,7 +646,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -663,7 +663,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -680,7 +680,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -697,7 +697,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -714,7 +714,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -731,7 +731,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -748,7 +748,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -765,7 +765,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -782,7 +782,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -799,7 +799,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
@@ -816,7 +816,7 @@
                 }
             ],
             "lag": "",
-            "link_status": "False",
+            "link_status": "True",
             "mac_address": "",
             "mtu": "1500",
             "tagged_vlans": [],
