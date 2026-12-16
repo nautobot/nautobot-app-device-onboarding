@@ -131,7 +131,8 @@ sync_network_data:
         # management switch), so it has no single point-to-point cable to record.
         post_processor: |
           {% set results = [] %}
-          {% for key, value in obj.get('lldpNeighbors', {}).items() %}
+          {% set lldp = obj.get('lldpNeighbors', {}) if obj is mapping else {} %}
+          {% for key, value in lldp.items() %}
             {% set neighbors = value.get('lldpNeighborInfo', []) %}
             {% if neighbors | length == 1 %}
               {% set intf_info = neighbors[0].get('neighborInterfaceInfo', {}) %}
