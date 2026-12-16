@@ -69,7 +69,7 @@ For devices that require privileged mode (e.g., Cisco IOS), the `Sync Devices fr
 To use this feature, create a Secrets Group with the following three secrets:
 
 | Secret Type | Description |
-|---|
+|---|---|
 | `Username` | Device login username |
 | `Password` | Device login password |
 | `Secret` | Enable/privileged mode password |
