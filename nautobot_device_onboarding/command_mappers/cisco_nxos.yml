@@ -25,8 +25,8 @@ sync_devices:
     commands:
       - command: "show ip interface vrf all"
         parser: "textfsm"
-        jpath: "[?ip_address=='{{ obj }}'].subnet"
-        post_processor: "{% if '/' in obj[0] %}{{ obj[0].split('/')[1] }}{% else %}31{% endif %}"
+        jpath: "[?ip_address=='{{ obj }}'].{subnet: subnet, vrf: vrf}"
+        post_processor: "{% set default_vrf = obj | selectattr('vrf', 'eq', 'default') | list %}{% set subnet = (((default_vrf or obj) | first).subnet or '') if obj else '' %}{% if '/' in subnet %}{{ subnet.split('/')[1] }}{% else %}31{% endif %}"
         iterable_type: "int"
 sync_network_data:
   pre_processor:

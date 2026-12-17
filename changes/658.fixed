@@ -1,1 +1,1 @@
-Fixed NX-OS onboarding failing schema validation when the target IP address is configured on interfaces in multiple VRFs.
+Fixed NX-OS onboarding failing schema validation, and assigning the wrong mask length, when the target IP address is configured on interfaces in multiple VRFs.
