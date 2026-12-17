@@ -1,0 +1,5 @@
+[
+    {"vrf": "TENANT", "interface": "Lo1", "ip_address": "198.51.100.1", "status": "admin-up", "link": "link-up", "proto": "protocol-up"},
+    {"vrf": "default", "interface": "Lo0", "ip_address": "198.51.100.1", "status": "admin-up", "link": "link-up", "proto": "protocol-up"},
+    {"vrf": "default", "interface": "Vlan66", "ip_address": "10.27.66.3", "status": "admin-up", "link": "link-up", "proto": "protocol-up"}
+]

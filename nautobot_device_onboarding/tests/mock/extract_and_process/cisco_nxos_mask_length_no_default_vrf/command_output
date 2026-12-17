@@ -1,0 +1,5 @@
+[
+    {"vrf": "default", "interface": "Vlan66", "ip_address": "10.27.66.3", "subnet": "10.27.66.0/24", "status": "admin-up", "link": "link-up", "proto": "protocol-up"},
+    {"vrf": "BLUE", "interface": "Lo2", "ip_address": "198.51.100.1", "subnet": "198.51.100.0/28", "status": "admin-up", "link": "link-up", "proto": "protocol-up"},
+    {"vrf": "TENANT", "interface": "Lo1", "ip_address": "198.51.100.1", "subnet": "198.51.100.0/24", "status": "admin-up", "link": "link-up", "proto": "protocol-up"}
+]
