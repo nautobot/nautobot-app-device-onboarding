@@ -351,7 +351,7 @@ class SyncDevicesNetworkAdapter(diffsync.Adapter):
         for ip_address in self.device_data:
             if self.job.debug:
                 self.job.logger.debug(f"loading device_type data for {ip_address}")
-            onboarding_device_type = None
+            onboarding_device_types = []
             try:
                 existing_platform = self._get_platform(ip_address)
                 manufacturer_name = (
@@ -359,21 +359,44 @@ class SyncDevicesNetworkAdapter(diffsync.Adapter):
                     if existing_platform and existing_platform.manufacturer
                     else self.device_data[ip_address]["manufacturer"]
                 )
-                onboarding_device_type = self.device_type(
-                    adapter=self,
-                    model=self.device_data[ip_address]["device_type"],
-                    part_number=self.device_data[ip_address]["device_type"],
-                    manufacturer__name=manufacturer_name,
-                )
+                onboarding_device_types = [
+                    self.device_type(
+                        adapter=self,
+                        model=model,
+                        part_number=model,
+                        manufacturer__name=manufacturer_name,
+                    )
+                    for model in self._get_device_type_models(ip_address)
+                ]
             except KeyError as err:
                 self.job.logger.error(
                     f"{ip_address}: Unable to load DeviceType due to a missing key in returned data, {err.args}"
                 )
-            if onboarding_device_type:
+            for onboarding_device_type in onboarding_device_types:
                 try:
                     self.add(onboarding_device_type)
                 except diffsync.ObjectAlreadyExists:
                     pass
+
+    def _get_device_type_models(self, ip_address):
+        """Return the device type models reported by a virtual chassis.
+
+        Each member of a switch stack is onboarded with the model from its `modules` entry, which can differ
+        from the model reported for the stack as a whole, so those models are included as well.
+        """
+        models = [self.device_data[ip_address]["device_type"]]
+        virtual_chassis_data = self.device_data[ip_address].get("virtual_chassis", [])
+        modules_data = self.device_data[ip_address].get("modules", [])
+        if (
+            isinstance(virtual_chassis_data, list)
+            and len(virtual_chassis_data) > 1
+            and isinstance(modules_data, list)
+            and len(modules_data) > 1
+        ):
+            models.extend(
+                module["model"] for module in modules_data if isinstance(module, dict) and module.get("model")
+            )
+        return models
 
     def _fields_missing_data(self, device_data, ip_address, platform):
         """Verify that all of the fields returned from a device actually contain data."""
