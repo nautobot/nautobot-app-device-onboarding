@@ -303,6 +303,47 @@ class SyncDevicesDeviceTestCase(TransactionTestCase):
         self.assertIsNone(member3.primary_ip4)
 
     @patch("nautobot_device_onboarding.diffsync.adapters.sync_devices_adapters.sync_devices_command_getter")
+    def test_device_create__virtual_chassis_new_member_model__success(self, device_data):
+        """Test onboarding a switch stack whose member model does not exist in Nautobot yet."""
+        device_data.return_value = sync_devices_fixture.sync_devices_mock_data_vc_new_member_model
+        self.assertFalse(DeviceType.objects.filter(model="WS-C3850-12X48U-L").exists())
+
+        job_form_inputs = {
+            "debug": True,
+            "connectivity_test": False,
+            "dryrun": False,
+            "csv_file": None,
+            "location": self.testing_objects["location"].pk,
+            "namespace": self.testing_objects["namespace"].pk,
+            "ip_addresses": "10.1.1.21",
+            "port": 22,
+            "timeout": 30,
+            "set_mgmt_only": True,
+            "update_devices_without_primary_ip": False,
+            "device_role": self.testing_objects["device_role"].pk,
+            "device_status": self.testing_objects["status"].pk,
+            "interface_status": self.testing_objects["status"].pk,
+            "ip_address_status": self.testing_objects["status"].pk,
+            "secrets_group": self.testing_objects["secrets_group"].pk,
+            "platform": None,
+            "memory_profiling": False,
+        }
+        job_result = create_job_result_and_run_job(
+            module="nautobot_device_onboarding.jobs", name="SSOTSyncDevices", **job_form_inputs
+        )
+        self.assertEqual(
+            job_result.status,
+            JobResultStatusChoices.STATUS_SUCCESS,
+            (job_result.traceback, list(job_result.job_log_entries.values_list("message", flat=True))),
+        )
+
+        for serial in ("NEWSTACK001", "NEWSTACK002"):
+            device = Device.objects.get(serial=serial)
+            self.assertEqual("WS-C3850-12X48U-L", device.device_type.model)
+            self.assertEqual("Cisco", device.device_type.manufacturer.name)
+            self.assertEqual("stack-switch-2", device.virtual_chassis.name)
+
+    @patch("nautobot_device_onboarding.diffsync.adapters.sync_devices_adapters.sync_devices_command_getter")
     def test_device_create__standalone__success(self, device_data):
         """Test creating a standalone device (single member, not a stack) with the 'Sync Devices From Network' job."""
         device_data.return_value = sync_devices_fixture.sync_devices_mock_data_standalone

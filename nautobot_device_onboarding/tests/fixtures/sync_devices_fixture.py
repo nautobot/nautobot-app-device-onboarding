@@ -108,6 +108,28 @@ sync_devices_mock_data_virtual_chassis = {
     },
 }
 
+# Virtual Chassis whose member model differs from the stack model and does not exist in Nautobot
+sync_devices_mock_data_vc_new_member_model = {
+    "10.1.1.21": {
+        "hostname": "stack-switch-2",
+        "serial": "NEWSTACK001",
+        "device_type": "WS-C3850-12X48U",
+        "mgmt_interface": "Vlan1",
+        "manufacturer": "Cisco",
+        "platform": "cisco_xe",
+        "network_driver": "cisco_xe",
+        "mask_length": 24,
+        "virtual_chassis": [
+            {"switch": "1", "priority": "15"},
+            {"switch": "2", "priority": "14"},
+        ],
+        "modules": [
+            {"model": "WS-C3850-12X48U-L", "serial": "NEWSTACK001"},
+            {"model": "WS-C3850-12X48U-L", "serial": "NEWSTACK002"},
+        ],
+    },
+}
+
 # Virtual Chassis with missing modules data (modules is not a list)
 sync_devices_mock_data_vc_missing_modules = {
     "10.1.1.30": {

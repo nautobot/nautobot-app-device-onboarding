@@ -1,0 +1,1 @@
+Fixed onboarding a switch stack failing when the stack members' device type did not already exist in Nautobot.

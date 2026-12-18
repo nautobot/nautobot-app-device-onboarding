@@ -444,6 +444,32 @@ class SyncDevicesNetworkAdapterVirtualChassisTestCase(TransactionTestCase):
         self.assertEqual("stack-switch-1", diffsync_vc.master__name)
 
     @patch("nautobot_device_onboarding.diffsync.adapters.sync_devices_adapters.sync_devices_command_getter")
+    def test_load_virtual_chassis_loads_member_device_types(self, device_data):
+        device_data.return_value = sync_devices_fixture.sync_devices_mock_data_vc_new_member_model
+
+        self.job.ip_address_inventory = {
+            "10.1.1.21": {
+                "location": self.testing_objects["location"],
+                "namespace": self.testing_objects["namespace"],
+                "port": 22,
+                "timeout": 30,
+                "update_devices_without_primary_ip": True,
+                "device_role": self.testing_objects["device_role"],
+                "device_status": self.testing_objects["status"],
+                "interface_status": self.testing_objects["status"],
+                "ip_address_status": self.testing_objects["status"],
+                "secrets_group": self.testing_objects["secrets_group"],
+                "device_tenant": None,
+                "platform": None,
+            },
+        }
+
+        self.sync_devices_adapter.load()
+
+        loaded_models = {device_type.model for device_type in self.sync_devices_adapter.get_all("device_type")}
+        self.assertEqual({"WS-C3850-12X48U", "WS-C3850-12X48U-L"}, loaded_models)
+
+    @patch("nautobot_device_onboarding.diffsync.adapters.sync_devices_adapters.sync_devices_command_getter")
     def test_load_standalone_device(self, device_data):
         """Test loading a standalone device (single member stack) into the diffsync store."""
         device_data.return_value = sync_devices_fixture.sync_devices_mock_data_standalone
