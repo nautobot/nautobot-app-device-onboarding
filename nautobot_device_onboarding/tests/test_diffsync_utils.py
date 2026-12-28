@@ -3,6 +3,7 @@
 from unittest.mock import MagicMock
 
 from nautobot.apps.testing import TestCase
+from nautobot.dcim.models import Device, Location
 from nautobot.ipam.models import IPAddress, Prefix
 
 from nautobot_device_onboarding.tests import utils
@@ -62,6 +63,7 @@ class TestDiffSyncUtils(TestCase):
         # Explicitly set the new toggle False on the mock; otherwise MagicMock auto-truthy
         # makes generate_device_queryset_from_command_getter_result take the loose-filter branch.
         cls.mock_job.update_devices_with_changed_serial = False
+        cls.mock_job.filtered_devices = Device.objects.all()
 
     def test_generate_device_queryset_from_command_getter_result(self):
         """Test generating a queryset from data returned from command getter."""
@@ -73,6 +75,39 @@ class TestDiffSyncUtils(TestCase):
         self.assertEqual(devices_with_errors, [])
         self.assertIn("demo-cisco-1", hostnames_list)
         self.assertIn("demo-cisco-2", hostnames_list)
+
+    def test_generate_device_queryset_excludes_devices_outside_job_filters(self):
+        """
+        The job must not sync a device that the user did not select, even if it looks like one that responded.
+
+        The devices that responded are matched to Nautobot devices by name and, by default, serial. If all the devices
+        in Nautobot were searched, a device at another location could match too, and the job would load it and could
+        change it. Only the devices selected in the job form must be searched.
+
+        Both devices have the same name and serial, so that only the job form's location can tell them apart.
+        """
+        device = self.testing_objects["device_1"]
+        other_location = Location.objects.create(
+            name="Site C", location_type=device.location.location_type, status=self.testing_objects["status"]
+        )
+        Device.objects.create(
+            name=device.name,
+            serial=device.serial,
+            device_type=device.device_type,
+            status=device.status,
+            location=other_location,
+            role=device.role,
+            platform=device.platform,
+        )
+        for changed_serial in (False, True):
+            with self.subTest(update_devices_with_changed_serial=changed_serial):
+                job = MagicMock()
+                job.filtered_devices = Device.objects.filter(location=device.location)
+                job.update_devices_with_changed_serial = changed_serial
+                queryset, _ = generate_device_queryset_from_command_getter_result(
+                    job=job, command_getter_result={device.name: {"serial": device.serial}}
+                )
+                self.assertEqual([device], list(queryset))
 
     def test_check_data_type(self):
         """Test argument data type is a dict"""

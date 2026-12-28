@@ -46,6 +46,7 @@ class SyncNetworkDataNetworkAdapterTestCase(TransactionTestCase):
         self.job.sync_software_version = True
         self.job.debug = True
         self.job.devices_to_load = None
+        self.job.filtered_devices = Device.objects.all()
 
         self.sync_network_data_adapter = SyncNetworkDataNetworkAdapter(job=self.job, sync=None)
 

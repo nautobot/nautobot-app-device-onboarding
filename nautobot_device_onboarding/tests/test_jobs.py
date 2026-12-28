@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from unittest.mock import ANY, patch
 
+from django.contrib.contenttypes.models import ContentType
 from django.core.files.base import ContentFile
 from django.test import override_settings
 from fakenos import FakeNOS
@@ -12,9 +13,10 @@ from nautobot.apps.choices import InterfaceModeChoices
 from nautobot.apps.jobs import Job as JobClass
 from nautobot.apps.testing import create_job_result_and_run_job
 from nautobot.core.testing import TransactionTestCase
-from nautobot.dcim.models import Device, Interface, Manufacturer, Platform
+from nautobot.dcim.choices import InterfaceTypeChoices
+from nautobot.dcim.models import Cable, Device, Interface, Location, Manufacturer, Platform
 from nautobot.extras.choices import JobResultStatusChoices
-from nautobot.extras.models import FileProxy
+from nautobot.extras.models import FileProxy, Status
 from nautobot.ipam.models import VLAN, VRF
 
 from nautobot_device_onboarding import jobs
@@ -706,3 +708,203 @@ class SSOTSyncNetworkDataTestCase(TransactionTestCase):
         self.assertEqual(po1_91.vrf.name, "91")
 
         self.assertEqual(initial_vrfs.union({"Mgmt-vrf", "10", "91"}), set(VRF.objects.values_list("name", flat=True)))
+
+
+class SSOTSyncNetworkDataDuplicateDeviceNameTestCase(TransactionTestCase):
+    """Test SSOTSyncNetworkData when devices at different locations have the same name."""
+
+    databases = ("default", "job_logs")
+
+    def setUp(self):  # pylint: disable=invalid-name
+        """Initialize test case."""
+        self.testing_objects = utils.sync_network_data_ensure_required_nautobot_objects()
+        # The job assigns this status to new cables.
+        cable_status, _ = Status.objects.get_or_create(name="Connected")
+        cable_status.content_types.add(ContentType.objects.get_for_model(Cable))
+
+    def _create_device_at_other_location(self, device):
+        """
+        Create a device at Site B with the same name as `device`.
+
+        It already has every interface in the synced data, so a lookup that is not limited to the Site A device would
+        find a match on the wrong device.
+        """
+        status = self.testing_objects["status"]
+        other_location = Location.objects.create(
+            name="Site B", location_type=device.location.location_type, status=status
+        )
+        other_device = Device.objects.create(
+            name=device.name,
+            serial="OTHER-SITE-SERIAL",
+            device_type=device.device_type,
+            status=status,
+            location=other_location,
+            role=device.role,
+            platform=device.platform,
+        )
+        for name, interface_type in (
+            ("GigabitEthernet1", InterfaceTypeChoices.TYPE_1GE_FIXED),
+            ("GigabitEthernet5", InterfaceTypeChoices.TYPE_1GE_FIXED),
+            ("Po1", InterfaceTypeChoices.TYPE_LAG),
+            ("Po2", InterfaceTypeChoices.TYPE_LAG),
+        ):
+            Interface.objects.create(device=other_device, name=name, type=interface_type, status=status)
+        return other_device
+
+    @staticmethod
+    def _get_device_data(device, peer, assignments):
+        """
+        Return the sync source: the data collected from the physical device that `device` represents in Nautobot.
+
+        GigabitEthernet5 is cabled to `peer` and has the VLANs, LAG and VRF in `assignments`.
+        """
+
+        def _interface(interface_type="1000base-t", **kwargs):
+            """Return the data of one interface. Use `kwargs` to override the defaults."""
+            return {
+                "type": interface_type,
+                "ip_addresses": [],
+                "mac_address": "d8b1.905c.5170",
+                "mtu": "1500",
+                "description": "",
+                "link_status": True,
+                "802.1Q_mode": "",
+                "lag": "",
+                "untagged_vlan": {},
+                "tagged_vlans": [],
+                "vrf": {},
+                **kwargs,
+            }
+
+        return {
+            device.name: {
+                "serial": device.serial,
+                "interfaces": {
+                    "GigabitEthernet1": _interface(ip_addresses=[{"ip_address": "10.1.1.11", "prefix_length": 24}]),
+                    "GigabitEthernet5": _interface(
+                        ip_addresses=[{"ip_address": "10.1.1.50", "prefix_length": 24}],
+                        **{"802.1Q_mode": "tagged"},
+                        **assignments,
+                    ),
+                    "Po1": _interface(interface_type="lag"),
+                    "Po2": _interface(interface_type="lag"),
+                },
+                "cables": [
+                    {
+                        "remote_device": peer.name,
+                        "local_interface": "GigabitEthernet5",
+                        "remote_interface": "GigabitEthernet1",
+                    }
+                ],
+                "software_version": "3.12R.4",
+            }
+        }
+
+    def _run_sync_for_location(self, location, update_devices_with_changed_serial):
+        """Run the real job for all the devices at `location` and check that it succeeds."""
+        status = self.testing_objects["status"]
+        job_result = create_job_result_and_run_job(
+            module="nautobot_device_onboarding.jobs",
+            name="SSOTSyncNetworkData",
+            debug=False,
+            connectivity_test=False,
+            dryrun=False,
+            sync_vlans=True,
+            sync_vrfs=True,
+            sync_vrf_to_prefix=False,
+            sync_cables=True,
+            sync_software_version=True,
+            update_devices_with_changed_serial=update_devices_with_changed_serial,
+            namespace=self.testing_objects["namespace"].pk,
+            interface_status=status.pk,
+            ip_address_status=status.pk,
+            default_prefix_status=status.pk,
+            devices=None,
+            location=location.pk,
+            device_role=None,
+            platform=None,
+            memory_profiling=False,
+            fail_job_on_task_failure=False,
+        )
+        self.assertEqual(
+            job_result.status,
+            JobResultStatusChoices.STATUS_SUCCESS,
+            (job_result.traceback, list(job_result.job_log_entries.values_list("message", flat=True))),
+        )
+
+    def _assert_device_unchanged(self, other_device):
+        """Check that the device created by `_create_device_at_other_location()` is unchanged."""
+        other_device.refresh_from_db()
+        self.assertEqual("OTHER-SITE-SERIAL", other_device.serial)
+        self.assertIsNone(other_device.software_version)
+        self.assertEqual(
+            {"GigabitEthernet1", "GigabitEthernet5", "Po1", "Po2"},
+            set(other_device.interfaces.values_list("name", flat=True)),
+        )
+        for interface in other_device.interfaces.all():
+            self.assertFalse(interface.tagged_vlans.exists())
+            self.assertFalse(interface.ip_addresses.exists())
+            self.assertIsNone(interface.untagged_vlan)
+            self.assertIsNone(interface.lag)
+            self.assertIsNone(interface.vrf)
+            self.assertIsNone(interface.cable)
+
+    @patch("nautobot_device_onboarding.diffsync.adapters.sync_network_data_adapters.sync_network_data_command_getter")
+    def test_only_device_at_selected_location_is_synced(self, command_getter):
+        """
+        Only the device at the selected location is synced when another location has a device with the same name.
+
+        Two devices have the same name, one at Site A and one at Site B, and the job runs for Site A only. It must
+        succeed, assign the VLANs, LAG, VRF, IP address and cable to the Site A device, and leave the Site B device
+        unchanged. Only the connection to the device is mocked.
+
+        The job runs twice, as different code creates and updates the VLAN, LAG and VRF assignments.
+        """
+        device = self.testing_objects["device_2"]  # The sync target: the Site A device in Nautobot
+        peer = self.testing_objects["device_3"]  # The Site A device at the other end of the cable
+        # Has the same name as the target, but is not at the selected location
+        other_device = self._create_device_at_other_location(device)
+
+        # Both runs are checked, and the Site A device exists before either of them. "create" and "update" refer to
+        # what the job does with the VLAN, LAG and VRF assignments of GigabitEthernet5 on that device:
+        # - "create": Nautobot has no assignments yet, so the job calls `create()` on the DiffSync models.
+        # - "update": Nautobot has the assignments of the first run, but the physical device now returns different
+        #   ones, so the job calls `update()`.
+        runs = {
+            "create": {
+                "tagged_vlans": [{"name": "vlan40", "id": "40"}],
+                "untagged_vlan": {"name": "vlan60", "id": "60"},
+                "lag": "Po1",
+                "vrf": {"name": "mgmt"},
+            },
+            "update": {
+                "tagged_vlans": [{"name": "vlan50", "id": "50"}],
+                "untagged_vlan": {"name": "vlan40", "id": "40"},
+                "lag": "Po2",
+                "vrf": {"name": "vrf2"},
+            },
+        }
+        for action, assignments in runs.items():
+            with self.subTest(action=action):
+                command_getter.return_value = self._get_device_data(device, peer, assignments)
+                self._run_sync_for_location(
+                    device.location,
+                    # Devices are matched differently depending on this option, so cover both values.
+                    update_devices_with_changed_serial=action == "update",
+                )
+
+                # The Site A device has the assignments of this run.
+                interface = device.interfaces.get(name="GigabitEthernet5")
+                self.assertEqual(
+                    [int(vlan["id"]) for vlan in assignments["tagged_vlans"]],
+                    list(interface.tagged_vlans.values_list("vid", flat=True)),
+                )
+                self.assertEqual(int(assignments["untagged_vlan"]["id"]), interface.untagged_vlan.vid)
+                self.assertEqual(assignments["lag"], interface.lag.name)
+                self.assertEqual(device, interface.lag.device)
+                self.assertEqual(assignments["vrf"]["name"], interface.vrf.name)
+                self.assertEqual(["10.1.1.50"], list(interface.ip_addresses.values_list("host", flat=True)))
+                self.assertEqual(peer.interfaces.get(name="GigabitEthernet1"), interface.connected_endpoint)
+
+                # The job can succeed and still change the wrong device, so check that the Site B device is unchanged.
+                self._assert_device_unchanged(other_device)

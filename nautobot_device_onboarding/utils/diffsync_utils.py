@@ -4,7 +4,6 @@ import ipaddress
 
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from nautobot.apps.choices import PrefixTypeChoices
-from nautobot.dcim.models import Device
 from nautobot.ipam.models import IPAddress, Prefix
 
 
@@ -23,16 +22,14 @@ def generate_device_queryset_from_command_getter_result(job, command_getter_resu
             if job.debug:
                 job.logger.debug(f"{hostname}: {device_data}")
             continue
-    if getattr(job, "update_devices_with_changed_serial", False):
-        # Operator opted in to serial-drift tolerance. Drop the serial constraint and scope by
-        # `job.filtered_devices` (which the job's run() already builds from the form's
-        # location/role/platform/devices filters) to avoid pulling in same-hostname Devices from
-        # outside the operator's intended scope.
-        device_queryset = job.filtered_devices.filter(name__in=devices_to_sync_hostnames)
-    else:
-        device_queryset = Device.objects.filter(name__in=devices_to_sync_hostnames).filter(
-            serial__in=devices_to_sync_serial_numbers
-        )
+    # Scope by `job.filtered_devices` (built from the job form's location/role/platform/devices filters)
+    # so that devices with the same name outside the operator's selection are never matched.
+    device_queryset = job.filtered_devices.filter(name__in=devices_to_sync_hostnames)
+    # A serial that differs from the one in Nautobot may mean that a different device responded, so by default
+    # the serial must match too. Operators opt in to serial drift (e.g. a stack master change or a hardware
+    # replacement) with `update_devices_with_changed_serial`, which skips this check.
+    if not getattr(job, "update_devices_with_changed_serial", False):
+        device_queryset = device_queryset.filter(serial__in=devices_to_sync_serial_numbers)
     return device_queryset, devices_with_errors
 
 
