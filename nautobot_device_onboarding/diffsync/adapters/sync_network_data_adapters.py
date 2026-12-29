@@ -77,6 +77,22 @@ class SyncNetworkDataNautobotAdapter(FilteredNautobotAdapter):
         "software_version_to_device",
     ]
 
+    def get_from_orm_cache(self, parameters, model_class):
+        """
+        Limit device and interface lookups to the devices being synced.
+
+        SSoT calls this method to look up a single object of any model, e.g. to resolve a foreign key. Only devices and
+        interfaces are looked up by device name, which may not be unique, so other models are left unfiltered.
+        """
+        if model_class is Device:
+            parameters = {**parameters, "pk__in": self.job.devices_to_load}
+        # Do not add the device filter when an interface is looked up by primary key (updates and deletes): the primary
+        # key is already unique, and the filter would miss interfaces of modules (no `device` set).
+        elif model_class is Interface and "device__name" in parameters:
+            # Another device may have the same name and the same interface, so only consider the devices being synced.
+            parameters = {**parameters, "device__in": self.job.devices_to_load}
+        return super().get_from_orm_cache(parameters, model_class)
+
     def _cache_primary_ips(self, device_queryset):
         """
         Create a cache of primary ip address for devices.

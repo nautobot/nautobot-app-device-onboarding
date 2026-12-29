@@ -305,7 +305,8 @@ class SyncNetworkDataTaggedVlansToInterface(DiffSyncModel):
         """Assign tagged vlans to an interface."""
         if attrs.get("tagged_vlans"):
             try:
-                interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+                device = adapter.job.devices_to_load.get(name=ids["device__name"])
+                interface = device.all_interfaces.get(name=ids["name"])
             except ObjectDoesNotExist as err:
                 adapter.job.logger.error(
                     f"Failed to assign tagged vlans {attrs['tagged_vlans']}. "
@@ -328,7 +329,8 @@ class SyncNetworkDataTaggedVlansToInterface(DiffSyncModel):
         # An interface must exist before vlan assignments can be updated
         try:
             ids = self.get_identifiers()
-            interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+            device = self.adapter.job.devices_to_load.get(name=ids["device__name"])
+            interface = device.all_interfaces.get(name=ids["name"])
         except ObjectDoesNotExist:
             self.adapter.job.logger.error(
                 f"Failed to update tagged vlans, an interface with identifiers: [{ids}] was not found."
@@ -407,7 +409,8 @@ class SyncNetworkDataUnTaggedVlanToInterface(DiffSyncModel):
         """Assign an untagged vlan to an interface."""
         if attrs.get("untagged_vlan"):
             try:
-                interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+                device = adapter.job.devices_to_load.get(name=ids["device__name"])
+                interface = device.all_interfaces.get(name=ids["name"])
             except ObjectDoesNotExist:
                 adapter.job.logger.error(
                     f"Failed to assign untagged vlan {attrs['untagged_vlan']}. "
@@ -430,7 +433,8 @@ class SyncNetworkDataUnTaggedVlanToInterface(DiffSyncModel):
         # An interface must exist before vlan assignments can be updated
         try:
             ids = self.get_identifiers()
-            interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+            device = self.adapter.job.devices_to_load.get(name=ids["device__name"])
+            interface = device.all_interfaces.get(name=ids["name"])
         except ObjectDoesNotExist:
             self.adapter.job.logger.error(
                 f"Failed to update untagged vlan, an interface with identifiers: [{ids}] was not found."
@@ -496,7 +500,8 @@ class SyncNetworkDataLagToInterface(DiffSyncModel):
         """Assign a lag to an interface."""
         if attrs["lag__interface__name"]:
             try:
-                interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+                device = adapter.job.devices_to_load.get(name=ids["device__name"])
+                interface = device.all_interfaces.get(name=ids["name"])
             except ObjectDoesNotExist as err:
                 adapter.job.logger.error(
                     f"Failed to assign lag: [{attrs['lag__interface__name']}]. "
@@ -519,7 +524,8 @@ class SyncNetworkDataLagToInterface(DiffSyncModel):
         # An interface must exist before lag can be updated
         try:
             ids = self.get_identifiers()
-            interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+            device = self.adapter.job.devices_to_load.get(name=ids["device__name"])
+            interface = device.all_interfaces.get(name=ids["name"])
         except ObjectDoesNotExist as err:
             self.adapter.job.logger.error(
                 f"Failed to update lag, an interface with identifiers: [{ids}] was not found."
@@ -615,7 +621,8 @@ class SyncNetworkDataVrfToInterface(DiffSyncModel):
         """Assign a vrf to an interface."""
         if attrs.get("vrf"):
             try:
-                interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+                device = adapter.job.devices_to_load.get(name=ids["device__name"])
+                interface = device.all_interfaces.get(name=ids["name"])
             except ObjectDoesNotExist as err:
                 adapter.job.logger.error(
                     f"Failed to assign vrf: [{attrs['vrf']['name']}]. "
@@ -638,7 +645,8 @@ class SyncNetworkDataVrfToInterface(DiffSyncModel):
         # An interface must exist before vrf can be updated
         try:
             ids = self.get_identifiers()
-            interface = Device.objects.get(name=ids["device__name"]).all_interfaces.get(name=ids["name"])
+            device = self.adapter.job.devices_to_load.get(name=ids["device__name"])
+            interface = device.all_interfaces.get(name=ids["name"])
         except ObjectDoesNotExist as err:
             self.adapter.job.logger.error(
                 f"Failed to update vrf, an interface with identifiers: [{ids}] was not found."
@@ -763,19 +771,36 @@ class SyncNetworkDataCable(DiffSyncModel):
     pk: Optional[UUID] = None
 
     @staticmethod
-    def _get_termination(ids, side):
-        """Look up the interface terminating side `"a"` or `"b"` of the cable."""
-        return Interface.objects.get(
-            device__name=ids[f"termination_{side}__device__name"],
-            name=ids[f"termination_{side}__name"],
-        )
+    def _get_termination(adapter, ids, side):
+        """
+        Look up the interface terminating side `"a"` or `"b"` of the cable.
+
+        A neighbor is only known by its name, which several devices in Nautobot may have, and it may be a device that
+        is not selected in the job form. The device is chosen as follows:
+
+        - A selected device has the name: use it, even if it did not respond to the job or other devices have the
+          same name.
+        - No selected device has the name, but exactly one other device does: use that device.
+        - No selected device has the name, and several other devices do: raise an error, as any of them could be the
+          neighbor. This applies even if only one of them has the interface.
+
+        If the chosen device does not have the interface, raise an error instead of trying another device with the same
+        name. `create()` logs these errors and skips the cable.
+        """
+        device_name = ids[f"termination_{side}__device__name"]
+        # Use `filtered_devices`, as `devices_to_load` does not include the selected devices that did not respond.
+        devices = adapter.job.filtered_devices.filter(name=device_name)
+        if not devices.exists():
+            devices = Device.objects.filter(name=device_name)
+        device = devices.get()  # Raises an error unless exactly one device matches.
+        return device.interfaces.get(name=ids[f"termination_{side}__name"])
 
     @classmethod
     def create(cls, adapter, ids, attrs):
         """Create a new cable between two interfaces."""
         try:
-            termination_a = cls._get_termination(ids, "a")
-            termination_b = cls._get_termination(ids, "b")
+            termination_a = cls._get_termination(adapter, ids, "a")
+            termination_b = cls._get_termination(adapter, ids, "b")
             status = Status.objects.get(name=attrs["status__name"])
         except (ObjectDoesNotExist, MultipleObjectsReturned) as err:
             adapter.job.logger.error(
