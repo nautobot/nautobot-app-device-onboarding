@@ -119,6 +119,7 @@ class SyncNetworkDataCableTestCase(TestCase):
 
         A device can be connected to neighbors outside the selection, and those cables must still be created.
         """
+        # Leave only one device with the name of the neighbor.
         self.neighbor.delete()
         self.create_cable(selected_devices=[self.device])
         self.assertIsNotNone(self.other_neighbor.interfaces.get().cable)
